@@ -44,7 +44,7 @@ export default function ElaboracionesPage() {
           <p className="section-kicker">Hecho en Don Pedro</p>
           <h1>Elaboraciones de<br /><em>nuestra casa.</em></h1>
           <p>Preparamos productos caseros con dedicación, buscando que te lleves opciones prácticas, sabrosas y listas para cocinar.</p>
-          <a className="button" href={whatsappUrl}>Consultar disponibilidad <span aria-hidden="true">↗</span></a>
+          <a className="button" href={whatsappUrl}>Consultar disponibilidad <span aria-hidden="true">→</span></a>
         </div>
         <div className="page-hero-side special-side"><span>Elaboración propia</span><strong>Hecho con<br />dedicación</strong><p>Chorizos, milanesas, arrollados, rellenos y otras preparaciones disponibles en el local.</p></div>
       </section>
@@ -64,7 +64,7 @@ export default function ElaboracionesPage() {
         </div>
       </section>
 
-      <section className="page-cta"><p>Consultá por las opciones del día</p><h2>Elegí tu elaboración favorita</h2><a className="button" href={whatsappUrl}>Escribir por WhatsApp <span aria-hidden="true">↗</span></a></section>
+      <section className="page-cta"><p>Consultá por las opciones del día</p><h2>Elegí tu elaboración favorita</h2><a className="button" href={whatsappUrl}>Escribir por WhatsApp <span aria-hidden="true">→</span></a></section>
       <SiteFooter />
     </main>
   );

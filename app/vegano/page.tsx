@@ -29,7 +29,7 @@ export default function VeganoPage() {
               <p className="diet-kicker">Línea veggie</p><h3>Alternativas para todos los gustos</h3>
               <p className="diet-copy">Productos vegetales seleccionados para ofrecerte alternativas prácticas, sabrosas y fáciles de preparar.</p>
               <div className="diet-items"><span>Hamburguesas veganas</span><span>Medallones vegetales</span><span>Salchichas veganas</span><span>Carne picada vegetal</span></div>
-              <a className="button" href={veganOptionsUrl}>Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+              <a className="button" href={veganOptionsUrl}>Consultar por WhatsApp <span aria-hidden="true">→</span></a>
             </div>
             <div className="vegan-products" aria-label="Productos veganos disponibles">
               <figure className="vegan-product">

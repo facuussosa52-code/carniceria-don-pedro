@@ -30,7 +30,7 @@ export default function EspecialesPage() {
             <p className="diet-copy">Podés encargar elaboraciones sin ingredientes con gluten, preparadas especialmente según tu pedido.</p>
             <div className="diet-items"><span>Pollos rellenos</span><span>Bondiolas</span><span>Chorizos</span><span>Y más opciones</span></div>
             <p className="diet-notice"><strong>Importante:</strong> si es por celiaquía, avisanos al hacer el pedido para confirmar ingredientes y condiciones de elaboración.</p>
-            <a className="button" href={glutenFreeUrl}>Consultar sin gluten <span aria-hidden="true">↗</span></a>
+            <a className="button" href={glutenFreeUrl}>Consultar sin gluten <span aria-hidden="true">→</span></a>
           </article>
           <article className="diet-card salt-card">
             <div className="diet-card-top"><span className="diet-symbol">SS</span><span className="order-badge">Por encargo</span></div>
@@ -38,7 +38,7 @@ export default function EspecialesPage() {
             <p className="diet-copy">Elaboramos productos sin sal agregada para que puedas disfrutar preparaciones pensadas especialmente para vos.</p>
             <div className="diet-items"><span>Pollos rellenos</span><span>Bondiolas</span><span>Chorizos</span><span>Y más opciones</span></div>
             <p className="diet-notice"><strong>Recordá:</strong> estas preparaciones se realizan por encargo y están sujetas a disponibilidad.</p>
-            <a className="button" href={saltFreeUrl}>Consultar sin sal <span aria-hidden="true">↗</span></a>
+            <a className="button" href={saltFreeUrl}>Consultar sin sal <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </section>

@@ -8,10 +8,16 @@ export const metadata = {
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://carniceriadonpedro.com.uy/#negocio",
   name: "Carnicería Don Pedro",
+  description: "Carnicería en Pan de Azúcar con cortes frescos, elaboraciones propias, opciones especiales y atención personalizada.",
   url: "https://carniceriadonpedro.com.uy",
   image: "https://carniceriadonpedro.com.uy/images/local-don-pedro-clean.png",
+  logo: "https://carniceriadonpedro.com.uy/logo-don-pedro.png",
   telephone: "+59899398189",
+  hasMap: "https://maps.app.goo.gl/PDBjZ9HrrVPdx9uJ8",
+  areaServed: ["Pan de Azúcar", "Piriápolis", "Maldonado"],
+  slogan: "Calidad que se nota. Sabor que se comparte.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Sarandí 669",
@@ -19,8 +25,50 @@ const localBusinessJsonLd = {
     addressRegion: "Maldonado",
     addressCountry: "UY",
   },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "https://schema.org/Monday",
+      opens: "07:00",
+      closes: "13:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "https://schema.org/Monday",
+      opens: "16:00",
+      closes: "20:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+      ],
+      opens: "07:00",
+      closes: "13:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+      ],
+      opens: "16:00",
+      closes: "20:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "https://schema.org/Sunday",
+      opens: "07:00",
+      closes: "13:00",
+    },
+  ],
   sameAs: [
-    "https://facebook.com/?locale=es_LA",
+    "https://www.facebook.com/share/1ERgdoo4Em/",
     "https://www.instagram.com/ddonpedroo/",
   ],
 };
@@ -32,7 +80,7 @@ const reviews = [
 ];
 
 const products = [
-  { number: "01", title: "Asado y cortes con hueso", description: "Cortes frescos seleccionados para la parrilla, el horno o una comida especial.", items: "Asado · Costilla · Cortes especiales", image: "/images/asado-nuevo.jpg", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro" },
+  { number: "01", title: "Asado y cortes con hueso", description: "Cortes frescos seleccionados para la parrilla, el horno o una comida especial.", items: "Asado · Costilla · Falda y más", image: "/images/asado-nuevo.jpg", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro" },
   { number: "02", title: "Cortes seleccionados", description: "Cortes elegidos por su calidad, sabor y presentación para una comida especial.", items: "Nalga · Cuadril · Bola de lomo y más", image: "/images/corte-seleccionado-premium.webp", alt: "Corte vacuno seleccionado con hueso en Carnicería Don Pedro" },
 ];
 
@@ -56,7 +104,7 @@ export default function Home() {
           <h1>Calidad que se nota.<br /><em>Sabor que se comparte.</em></h1>
           <p className="hero-copy">Cortes frescos, elaboraciones caseras y atención cercana para que en tu mesa nunca falte lo mejor.</p>
           <div className="hero-actions">
-            <a className="button" href={whatsappUrl}>Pedir por WhatsApp <span aria-hidden="true">↗</span></a>
+            <a className="button" href={whatsappUrl}>Pedir por WhatsApp <span aria-hidden="true">→</span></a>
             <a className="text-link" href={withBasePath("/productos")}>Conocé nuestros productos <span>→</span></a>
           </div>
           <div className="hero-notes" aria-label="Características">
@@ -155,7 +203,7 @@ export default function Home() {
         </div>
         <div className="reviews-footer">
           <p>¿Querés conocer más experiencias o dejarnos tu opinión?</p>
-          <a className="button reviews-button" href={mapsUrl} target="_blank" rel="noreferrer">Ver reseñas en Google <span aria-hidden="true">↗</span></a>
+          <a className="button reviews-button" href={mapsUrl} target="_blank" rel="noreferrer">Ver reseñas en Google <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -163,7 +211,7 @@ export default function Home() {
         <div className="visit-copy">
           <p className="section-kicker">Encontranos</p><h2>Te esperamos en<br /><em>Pan de Azúcar</em></h2>
           <div className="address"><span aria-hidden="true">⌖</span><div><strong>Sarandí 669</strong><p>Pan de Azúcar, Maldonado</p></div></div>
-          <a className="button" href={mapsUrl} target="_blank" rel="noreferrer">Cómo llegar en Google Maps <span>↗</span></a>
+          <a className="button" href={mapsUrl} target="_blank" rel="noreferrer">Cómo llegar en Google Maps <span>→</span></a>
         </div>
         <div className="hours-card">
           <p className="section-kicker light">Horarios</p><h3>Cuando quieras,<br />acá estamos.</h3>
@@ -176,7 +224,7 @@ export default function Home() {
 
       <section className="cta">
         <p>¿Ya sabés qué vas a cocinar?</p><h2>Mandanos tu pedido<br />y lo dejamos <em>pronto.</em></h2>
-        <a className="button button-light" href={whatsappUrl}>Hacer mi pedido <span>↗</span></a>
+        <a className="button button-light" href={whatsappUrl}>Hacer mi pedido <span>→</span></a>
       </section>
 
         <SiteFooter />

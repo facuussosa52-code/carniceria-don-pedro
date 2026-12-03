@@ -12,6 +12,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Carnicería Don Pedro | Pan de Azúcar",
   description: "Carnicería Don Pedro en Pan de Azúcar, Maldonado: cortes frescos, elaboraciones propias, opciones especiales y pedidos por WhatsApp.",
+  keywords: [
+    "Carnicería Don Pedro",
+    "carnicería en Pan de Azúcar",
+    "carnicería en Maldonado",
+    "cortes de carne",
+    "elaboraciones caseras",
+  ],
+  authors: [{ name: "Carnicería Don Pedro" }],
+  creator: "Carnicería Don Pedro",
+  publisher: "Carnicería Don Pedro",
   applicationName: "Carnicería Don Pedro",
   icons: {
     icon: [
@@ -34,6 +44,18 @@ export const metadata: Metadata = {
     siteName: "Carnicería Don Pedro",
     locale: "es_UY",
     type: "website",
+    images: [
+      {
+        url: "/images/local-don-pedro-clean.png",
+        alt: "Frente de Carnicería Don Pedro en Pan de Azúcar",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Carnicería Don Pedro | Pan de Azúcar",
+    description: "Cortes frescos, elaboraciones propias y atención cercana en Sarandí 669, Pan de Azúcar.",
+    images: ["/images/local-don-pedro-clean.png"],
   },
 };
 
