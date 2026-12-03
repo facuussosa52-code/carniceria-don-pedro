@@ -74,14 +74,14 @@ const localBusinessJsonLd = {
 };
 
 const reviews = [
-  { text: "Excelente lugar y muy rica carne.", detail: "Cliente de Don Pedro" },
-  { text: "Excelente calidad y servicio.", detail: "Cliente de Don Pedro" },
-  { text: "Muy buena carne.", detail: "Cliente de Don Pedro" },
+  { text: "Excelente la limpieza y en especial los cortes: todo fresco, impecable y la carne tierna de primera.", detail: "Pandora" },
+  { text: "Muy buena atención y excelente calidad en todos los productos.", detail: "belen rodriguez" },
+  { text: "Excelente carnicería, muy buena atención y productos siempre frescos.", detail: "lucas jonathan" },
 ];
 
 const products = [
-  { number: "01", title: "Asado y cortes con hueso", description: "Cortes frescos seleccionados para la parrilla, el horno o una comida especial.", items: "Asado · Costilla · Falda y más", image: "/images/asado-nuevo.jpg", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro" },
-  { number: "02", title: "Cortes seleccionados", description: "Cortes elegidos por su calidad, sabor y presentación para una comida especial.", items: "Nalga · Cuadril · Bola de lomo y más", image: "/images/corte-seleccionado-premium.webp", alt: "Corte vacuno seleccionado con hueso en Carnicería Don Pedro" },
+  { number: "01", title: "Asado y cortes con hueso", description: "Cortes frescos para la parrilla, el horno o una comida especial.", items: "Asado · Costilla · Falda y más", image: "/images/asado-nuevo.jpg", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro" },
+  { number: "02", title: "Cortes seleccionados", description: "Cortes elegidos por su calidad, sabor y presentación.", items: "Nalga · Cuadril · Bola de lomo y más", image: "/images/corte-seleccionado-premium.webp", alt: "Corte vacuno seleccionado con hueso en Carnicería Don Pedro" },
 ];
 
 const hours = [
@@ -154,13 +154,12 @@ export default function Home() {
         <div className="service-flow-copy">
           <p className="section-kicker light">Atención completa</p>
           <h2>De la consulta al pedido,<br /><em>todo más simple.</em></h2>
-          <p>En Don Pedro te acompañamos desde que nos escribís hasta que retirás tu compra. Te asesoramos, preparamos cada producto y coordinamos el pedido sin vueltas.</p>
+          <p>Escribinos, te asesoramos y dejamos tu pedido pronto para retirar.</p>
         </div>
         <div className="service-steps" aria-label="Cómo hacer un pedido">
-          <article><span>01</span><div><h3>Contanos qué necesitás</h3><p>Escribinos por WhatsApp o consultanos directamente en el local.</p></div></article>
-          <article><span>02</span><div><h3>Te asesoramos</h3><p>Te ayudamos a elegir cortes, cantidades y elaboraciones según la ocasión.</p></div></article>
-          <article><span>03</span><div><h3>Preparamos tu pedido</h3><p>Dejamos todo pronto con la atención y el cuidado de siempre.</p></div></article>
-          <article><span>04</span><div><h3>Pasás a retirarlo</h3><p>Coordinamos para que tu compra te espere lista en Don Pedro.</p></div></article>
+          <article><span>01</span><div><h3>Contanos qué necesitás</h3><p>Escribinos por WhatsApp o consultanos en el local.</p></div></article>
+          <article><span>02</span><div><h3>Te asesoramos y preparamos</h3><p>Elegimos cortes y cantidades, y dejamos el pedido pronto.</p></div></article>
+          <article><span>03</span><div><h3>Pasás a retirarlo</h3><p>Coordinamos para que tu compra te espere lista.</p></div></article>
         </div>
       </section>
 
@@ -168,7 +167,7 @@ export default function Home() {
         <div className="trust-copy">
           <p className="section-kicker">Confianza y transparencia</p>
           <h2>Tu compra,<br /><em>con tranquilidad.</em></h2>
-          <p>Queremos que conozcas no solo nuestros productos, sino también la responsabilidad con la que trabajamos. Podés comprobar nuestra habilitación escaneando el QR oficial del Instituto Nacional de Carnes.</p>
+          <p>Podés comprobar nuestra habilitación escaneando el QR oficial del Instituto Nacional de Carnes.</p>
           <span className="permit-status">Habilitación INAC · Código 4E257F</span>
         </div>
         <div className="trust-cards">

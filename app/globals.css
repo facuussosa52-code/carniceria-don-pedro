@@ -449,6 +449,8 @@ footer { padding:65px clamp(28px,7vw,110px) 25px; color:#d8c8bd; background:#211
   .brand img { width:45px; height:42px; }
   .brand span { font-size:13px; }
   .topbar .button { display:none; }
+  .cta { display:none; }
+  .product-hero-side { display:none; }
   .hero { min-height:0; }
   .hero-content { padding:70px 22px 60px; }
   h1 { font-size:49px; }
