@@ -20,7 +20,7 @@ const localBusinessJsonLd = {
     addressCountry: "UY",
   },
   sameAs: [
-    "https://www.facebook.com/carniceria.don.pedro.2024/",
+    "https://facebook.com/?locale=es_LA",
     "https://www.instagram.com/ddonpedroo/",
   ],
 };
@@ -33,14 +33,14 @@ const reviews = [
 
 const products = [
   { number: "01", title: "Asado y cortes con hueso", description: "Cortes frescos seleccionados para la parrilla, el horno o una comida especial.", items: "Asado · Costilla · Cortes especiales", image: "/images/asado-nuevo.jpg", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro" },
-  { number: "02", title: "Cortes seleccionados", description: "Cortes elegidos por su calidad, sabor y presentación para una comida especial.", items: "Pulpas · Cortes con hueso · Consultá disponibilidad", image: "/images/corte-seleccionado-premium.webp", alt: "Corte vacuno seleccionado con hueso en Carnicería Don Pedro" },
+  { number: "02", title: "Cortes seleccionados", description: "Cortes elegidos por su calidad, sabor y presentación para una comida especial.", items: "Nalga · Cuadril · Bola de lomo y más", image: "/images/corte-seleccionado-premium.webp", alt: "Corte vacuno seleccionado con hueso en Carnicería Don Pedro" },
 ];
 
 const hours = [
-  ["Lunes", "7:30–13:00 · 16:00–20:30"],
+  ["Lunes", "7:00–13:00 · 16:00–20:30"],
   ["Martes", "Cerrado"],
-  ["Miércoles a sábado", "7:30–13:00 · 16:00–20:30"],
-  ["Domingo", "7:30–13:00"],
+  ["Miércoles a sábado", "7:00–13:00 · 16:00–20:30"],
+  ["Domingo", "7:00–13:00"],
 ];
 
 export default function Home() {
@@ -78,7 +78,7 @@ export default function Home() {
       <section className="products" id="productos">
         <div className="section-heading">
           <div><p className="section-kicker light">Elegí lo mejor para tu mesa</p><h2>Todo lo que necesitás, en un solo lugar</h2></div>
-          <p>Cortes frescos, elaboraciones de la casa y buenos acompañamientos. Consultanos por disponibilidad, precios y ofertas del día.</p>
+          <p>Cortes frescos, elaboraciones de la casa y buenos acompañamientos. Consultanos por disponibilidad y precios.</p>
         </div>
         <div className="product-grid">
           {products.map((product) => (

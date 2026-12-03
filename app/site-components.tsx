@@ -16,7 +16,7 @@ export const veganOptionsUrl = createWhatsappUrl(
   "Buenos días, espero que se encuentren bien. Estoy interesado en los productos veganos. Quisiera consultar por las hamburguesas Beyond Burger, los medallones Veggies Ártico, las salchichas Beyond Sausage y la carne picada Beyond Mince.",
 );
 export const mapsUrl = "https://maps.app.goo.gl/PDBjZ9HrrVPdx9uJ8";
-export const facebookUrl = "https://www.facebook.com/carniceria.don.pedro.2024/";
+export const facebookUrl = "https://facebook.com/?locale=es_LA";
 export const instagramUrl = "https://www.instagram.com/ddonpedroo/";
 
 type PageName = "inicio" | "productos" | "elaboraciones" | "calculadora" | "especiales" | "vegano" | "nosotros" | "contacto";
