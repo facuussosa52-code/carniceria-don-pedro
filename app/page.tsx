@@ -121,14 +121,14 @@ export default function Home() {
           <p className="section-kicker">Confianza y transparencia</p>
           <h2>Tu compra,<br /><em>con tranquilidad.</em></h2>
           <p>Queremos que conozcas no solo nuestros productos, sino también la responsabilidad con la que trabajamos. Podés comprobar nuestra habilitación escaneando el QR oficial del Instituto Nacional de Carnes.</p>
-          <span className="permit-status">Habilitación INAC · Código 69513F</span>
+          <span className="permit-status">Habilitación INAC · Código 4E257F</span>
         </div>
         <div className="trust-cards">
           <article><span aria-hidden="true">✓</span><div><h3>Comercio responsable</h3><p>Compromiso con el orden, el cuidado y una atención clara.</p></div></article>
           <article><span aria-hidden="true">✓</span><div><h3>Cuidado e higiene</h3><p>Buenas prácticas en la preparación y conservación de los productos.</p></div></article>
           <figure className="permit-qr-card">
-            <img src={withBasePath("/images/habilitacion-inac-69513f.webp")} alt="Código QR oficial de la habilitación INAC 69513F de Carnicería Don Pedro" />
-            <figcaption><h3>Habilitación de INAC</h3><p>Escaneá este QR con la cámara de tu celular para comprobarla directamente. No necesitás usuario ni contraseña.</p><strong>Código 69513F</strong></figcaption>
+            <img src={withBasePath("/images/habilitacion-inac-4e257f.webp")} alt="Código QR oficial de la habilitación INAC 4E257F de Carnicería Don Pedro" />
+            <figcaption><h3>Habilitación de INAC</h3><p>Escaneá este QR con la cámara de tu celular para comprobarla directamente. No necesitás usuario ni contraseña.</p><strong>Código 4E257F</strong></figcaption>
           </figure>
         </div>
       </section>
