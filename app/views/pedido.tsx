@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader, whatsappUrl } from "../site-components";
 import { withBasePath } from "../base-path";
-import { OrderBuilder } from "./order-builder";
+import { OrderBuilder } from "../pedido/order-builder";
 
 export const metadata = {
   title: "Armá tu pedido | Carnicería Don Pedro",

@@ -56,7 +56,7 @@ export default function ElaboracionesPage() {
         <div className="house-grid">
           {elaboraciones.map((item) => (
             <article className="house-card" key={item.title}>
-              <figure><img src={withBasePath(item.image)} alt={item.alt} loading="lazy" /></figure>
+              <figure><img src={withBasePath(item.image)} alt={item.alt} loading="lazy" decoding="async" /></figure>
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
               <a className="category-consult" href={productConsultationUrl(item.title)} data-analytics-category={item.title}>Consultar por WhatsApp</a>

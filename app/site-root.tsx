@@ -3,13 +3,14 @@ import { Geist } from "next/font/google";
 import { WhatsappFloat } from "./site-components";
 import { Analytics } from "./analytics";
 import { withBasePath } from "./base-path";
+import { choose, localeTag, type Locale } from "./i18n";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 const siteUrl = "https://carniceriadonpedro.com.uy";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Carnicería Don Pedro | Pan de Azúcar",
   description: "Carnicería Don Pedro en Pan de Azúcar, Maldonado: cortes frescos, elaboraciones propias, opciones especiales y pedidos por WhatsApp.",
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/local-don-pedro-clean.png",
+        url: "/images/local-don-pedro-clean.webp",
         alt: "Frente de Carnicería Don Pedro en Pan de Azúcar",
       },
     ],
@@ -56,10 +57,18 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Carnicería Don Pedro | Pan de Azúcar",
     description: "Cortes frescos, elaboraciones propias y atención cercana en Sarandí 669, Pan de Azúcar.",
-    images: ["/images/local-don-pedro-clean.png"],
+    images: ["/images/local-don-pedro-clean.webp"],
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es"><body className={geist.variable}>{children}<WhatsappFloat /><Analytics /></body></html>;
+export function rootMetadata(locale: Locale): Metadata {
+  return {
+    ...metadata,
+    title: choose(locale, "Carnicería Don Pedro | Pan de Azúcar", "Don Pedro Butcher Shop | Pan de Azúcar", "Açougue Don Pedro | Pan de Azúcar"),
+    description: choose(locale, "Carnicería Don Pedro en Pan de Azúcar, Maldonado: cortes frescos, elaboraciones propias, opciones especiales y pedidos por WhatsApp.", "Fresh meat, house-made specialties and orders via WhatsApp in Pan de Azúcar, Uruguay.", "Carnes frescas, especialidades da casa e pedidos pelo WhatsApp em Pan de Azúcar, Uruguai."),
+  };
+}
+
+export function SiteRoot({ children, locale }: Readonly<{ children: React.ReactNode; locale: Locale }>) {
+  return <html lang={localeTag(locale)}><body className={geist.variable}>{children}<WhatsappFloat locale={locale} /><Analytics /></body></html>;
 }

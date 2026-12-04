@@ -580,6 +580,76 @@ footer { padding:65px clamp(28px,7vw,110px) 25px; color:#d8c8bd; background:#211
 .order-custom h2 { margin-bottom:6px; font-size:30px; }
 .order-custom p { margin:0; color:var(--muted); }
 
+/* Language selection and ordering improvements. */
+.info-actions { display:flex; align-items:center; gap:20px; flex:none; }
+.info-actions .info-contact { white-space:nowrap; }
+.language-switch { display:flex; align-items:center; gap:3px; border-left:1px solid rgba(255,255,255,.2); padding-left:12px; }
+.language-switch a { display:grid; place-items:center; min-width:30px; min-height:26px; padding:4px 6px; color:#d9c8bf; font-size:11px; line-height:1; font-weight:800; letter-spacing:.04em; border:1px solid transparent; }
+.language-switch a.active { color:white; border-color:#c29a8f; background:rgba(255,255,255,.1); }
+.language-switch a:hover { color:white; background:rgba(255,255,255,.13); }
+.language-switch a:focus-visible { outline:2px solid white; outline-offset:2px; }
+.topbar nav a { white-space:nowrap; }
+.topbar .button-small { flex:none; white-space:nowrap; }
+.cooking-guide { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px 28px; padding:25px 28px; background:#f7f1e7; border:1px solid var(--line); margin:0 0 30px; }
+.cooking-guide .section-kicker { margin:0 0 7px; font-size:10px; }
+.cooking-guide h3 { font-family:Georgia,serif; font-size:27px; font-weight:500; margin:0; line-height:1.1; }
+.cooking-guide-links { display:flex; flex-wrap:wrap; gap:8px; }
+.cooking-guide-links a { padding:10px 16px; border:1px solid #c9a9a1; color:var(--wine); background:var(--paper); font-size:14px; font-weight:700; }
+.cooking-guide-links a:hover { background:var(--wine); color:white; }
+.order-filter-label { margin-top:20px; color:var(--muted); font-size:13px; font-weight:700; }
+.order-filter-label + .order-filters { margin-top:8px; }
+.order-preparations button.selected { background:var(--wine-dark); border-color:var(--wine-dark); }
+.order-method-note { margin:11px 0 0; font-size:13px; color:var(--muted); line-height:1.5; }
+.local-cut-name { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+.order-reset,.order-clear { color:var(--wine); background:none; border:0; font-size:13px; text-decoration:underline; font-weight:700; cursor:pointer; padding:7px 0; }
+.order-clear { margin:0 0 8px; }
+.order-saved { font-size:12px; font-weight:650; color:#426048; margin:-6px 0 16px; }
+.order-saved span { margin-right:3px; }
+.pickup-panel { padding:18px 0 0; border-top:1px solid #d8cbbd; }
+.pickup-panel h3 { margin:0 0 5px; font:500 23px/1.2 Georgia,serif; }
+.pickup-panel>p { color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.5; }
+.pickup-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.pickup-fields label { display:grid; gap:5px; font-size:12px; color:var(--muted); min-width:0; }
+.pickup-fields input,.pickup-fields select { min-width:0; width:100%; min-height:43px; padding:9px 8px; color:var(--ink); background:#fffdf9; border:1px solid #d3c5b9; font:inherit; font-size:13px; }
+.pickup-fields select:disabled { opacity:.6; }
+.pickup-panel .pickup-warning { margin:12px 0 0; color:#8a3434; font-weight:650; font-size:12px; }
+.order-language-note { display:block; margin-top:6px; font-size:12px; }
+@media (min-width:901px) {
+  .order-summary { max-height:calc(100dvh - 120px); overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#c0afa2 transparent; padding:26px; }
+  .order-summary h2 { margin-bottom:16px; }
+  .order-selected-list li { padding:12px 0; }
+  .order-saved { margin-bottom:12px; }
+  .pickup-panel { padding-top:15px; }
+  .order-note { margin:14px 0; padding-top:12px; }
+}
+@media (max-width:1120px) {
+  .topbar nav { display:none; }
+  .mobile-nav { position:sticky; top:84px; z-index:19; padding:0 18px; display:flex; gap:4px; overflow-x:auto; background:rgba(251,248,242,.97); border-bottom:1px solid var(--line); scrollbar-width:none; }
+  .mobile-nav::-webkit-scrollbar { display:none; }
+  .mobile-nav a { flex:0 0 auto; padding:14px 12px 12px; color:var(--muted); border-bottom:2px solid transparent; font-size:12px; font-weight:750; }
+  .mobile-nav a.active { color:var(--wine); border-color:var(--wine); }
+  .info-actions { gap:12px; }
+}
+@media (max-width:900px) {
+  .info-contact span { display:none; }
+  .order-summary { max-height:none; overflow:visible; }
+  .order-mobile-summary { position:sticky; top:135px; z-index:15; }
+}
+@media (max-width:600px) {
+  .info-bar .info-contact { display:none; }
+  .language-switch { border-left:0; padding-left:0; }
+  .language-switch a { min-width:31px; min-height:29px; }
+  .store-status { max-width:calc(100% - 107px); }
+  .mobile-nav { top:70px; }
+  .order-mobile-summary { top:116px; }
+  .cooking-guide { padding:18px; }
+  .cooking-guide-links { gap:6px; }
+  .cooking-guide-links a { font-size:13px; padding:9px 12px; }
+  .pickup-fields { grid-template-columns:1fr; }
+  .order-group li button { min-width:76px; }
+  html[lang="pt-BR"] .hero h1,html[lang="en"] .hero h1 { font-size:clamp(41px,10vw,49px); }
+}
+
 /* Private analytics consent is only visible when a measurement ID is configured. */
 .privacy-toggle { position:relative; display:block; margin:12px auto 18px; border:0; background:none; color:var(--muted); font-size:12px; text-decoration:underline; cursor:pointer; }
 .analytics-consent { position:fixed; left:20px; right:20px; bottom:85px; z-index:55; margin-inline:auto; max-width:520px; padding:18px 20px; background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:0 10px 40px #24171925; }

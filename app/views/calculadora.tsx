@@ -1,5 +1,5 @@
 import { SiteFooter, SiteHeader } from "../site-components";
-import { AsadoCalculator } from "./asado-calculator";
+import { AsadoCalculator } from "../calculadora/asado-calculator";
 import { withBasePath } from "../base-path";
 
 export const metadata = {

@@ -13,7 +13,7 @@ export default function NosotrosPage() {
       <SiteHeader active="nosotros" />
       <section className="page-hero">
         <div><p className="breadcrumb"><a href={withBasePath("/")}>Inicio</a><span>/</span>Nosotros</p><p className="section-kicker light">Quiénes somos</p><h1>Una carnicería cercana,<br /><em>hecha para nuestra gente.</em></h1><p>Somos un comercio local de Pan de Azúcar comprometido con la frescura, la elaboración propia y una atención en la que podés confiar.</p></div>
-        <figure className="page-photo-side"><img src={withBasePath("/images/trabajo-artesanal.jpg")} alt="Carnicería Don Pedro preparando productos en el local" loading="lazy" /><figcaption><span>Nuestra forma de trabajar</span><strong>Cuidado en cada preparación</strong></figcaption></figure>
+        <figure className="page-photo-side"><img src={withBasePath("/images/trabajo-artesanal-web.webp")} alt="Carnicería Don Pedro preparando productos en el local" loading="lazy" decoding="async" /><figcaption><span>Nuestra forma de trabajar</span><strong>Cuidado en cada preparación</strong></figcaption></figure>
       </section>
 
       <section className="about">

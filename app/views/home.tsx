@@ -1,6 +1,6 @@
-import { SiteFooter, SiteHeader, mapsUrl, whatsappUrl } from "./site-components";
-import { withBasePath } from "./base-path";
-import { displayHours } from "./opening-hours";
+import { SiteFooter, SiteHeader, mapsUrl, whatsappUrl } from "../site-components";
+import { withBasePath } from "../base-path";
+import { displayHours } from "../opening-hours";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -13,7 +13,7 @@ const localBusinessJsonLd = {
   name: "Carnicería Don Pedro",
   description: "Carnicería en Pan de Azúcar con cortes frescos, elaboraciones propias, opciones especiales y atención personalizada.",
   url: "https://carniceriadonpedro.com.uy",
-  image: "https://carniceriadonpedro.com.uy/images/local-don-pedro-clean.png",
+  image: "https://carniceriadonpedro.com.uy/images/local-don-pedro-clean.webp",
   logo: "https://carniceriadonpedro.com.uy/logo-don-pedro.png",
   telephone: "+59899398189",
   hasMap: "https://maps.app.goo.gl/PDBjZ9HrrVPdx9uJ8",
@@ -82,7 +82,7 @@ const reviews = [
 
 const products = [
   { title: "Elaboraciones de la casa", items: "Chorizos · Milanesas · Arrollados y más", image: "/images/especiales-chorizos-nuevo.webp", alt: "Chorizos elaborados artesanalmente en Carnicería Don Pedro", href: "/elaboraciones", link: "Ver elaboraciones", label: "Hecho en Don Pedro" },
-  { title: "Carnes y cortes", items: "Vacuno · Cerdo · Achuras y más", image: "/images/asado-nuevo.jpg", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro", href: "/productos", link: "Ver todos los cortes", label: "Para cada ocasión" },
+  { title: "Carnes y cortes", items: "Vacuno · Cerdo · Achuras y más", image: "/images/asado-nuevo-web.webp", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro", href: "/productos", link: "Ver todos los cortes", label: "Para cada ocasión" },
 ];
 
 const permitUrl = "https://inac.uy/habilitacion?hash=9342e543a17d409594ea7654965f7643e762529328c3db493f8fb32ae44e257f,4E257F";
@@ -105,7 +105,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-mark">
-          <img className="hero-main-photo" src={withBasePath("/images/local-don-pedro-clean.png")} alt="Frente de Carnicería Don Pedro en Sarandí 669, Pan de Azúcar" />
+          <img className="hero-main-photo" src={withBasePath("/images/local-don-pedro-clean.webp")} alt="Frente de Carnicería Don Pedro en Sarandí 669, Pan de Azúcar" width="768" height="1024" fetchPriority="high" decoding="async" />
         </div>
       </section>
 
@@ -124,7 +124,7 @@ export default function Home() {
           {products.map((product) => (
             <article className="product-card" key={product.title}>
               <a className="featured-product-link" href={withBasePath(product.href)}>
-                <figure className="product-photo"><img src={withBasePath(product.image)} alt={product.alt} loading="lazy" /></figure>
+                <figure className="product-photo"><img src={withBasePath(product.image)} alt={product.alt} loading="lazy" decoding="async" /></figure>
                 <span className="featured-product-label">{product.label}</span>
                 <h3>{product.title}</h3><strong>{product.items}</strong>
                 <span className="featured-product-action">{product.link}</span>
@@ -135,7 +135,7 @@ export default function Home() {
       </section>
 
       <section className="home-story" id="nosotros">
-        <figure className="home-story-photo"><img src={withBasePath("/images/trabajo-artesanal.jpg")} alt="Equipo de Carnicería Don Pedro preparando un pedido en el local" loading="lazy" /></figure>
+        <figure className="home-story-photo"><img src={withBasePath("/images/trabajo-artesanal-web.webp")} alt="Equipo de Carnicería Don Pedro preparando un pedido en el local" loading="lazy" decoding="async" /></figure>
         <div className="home-story-copy">
           <p className="section-kicker">Nuestro trabajo</p>
           <h2>Conocemos el oficio.<br /><em>Cuidamos cada pedido.</em></h2>
@@ -167,7 +167,7 @@ export default function Home() {
           <article><span aria-hidden="true">✓</span><div><h3>Cuidado e higiene</h3><p>Buenas prácticas en la preparación y conservación de los productos.</p></div></article>
           <figure className="permit-qr-card">
             <a className="permit-qr-link" href={permitUrl} target="_blank" rel="noopener noreferrer">
-              <img src={withBasePath("/images/habilitacion-inac-4e257f-reconstruida.webp")} alt="Código QR oficial de la habilitación INAC 4E257F de Carnicería Don Pedro" />
+              <img src={withBasePath("/images/habilitacion-inac-4e257f-reconstruida.webp")} alt="Código QR oficial de la habilitación INAC 4E257F de Carnicería Don Pedro" loading="lazy" decoding="async" width="1070" height="1470" />
             </a>
             <figcaption><h3>Habilitación INAC</h3><p>Escaneá el QR o verificala directamente.</p><strong>Código 4E257F</strong><a className="permit-check-link" href={permitUrl} target="_blank" rel="noopener noreferrer">Verificar habilitación</a></figcaption>
           </figure>

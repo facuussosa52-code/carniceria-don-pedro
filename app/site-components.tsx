@@ -1,5 +1,6 @@
 import { withBasePath } from "./base-path";
 import { StoreStatus } from "./store-status";
+import { choose, languageName, locales, localePath, localeTag, spanishLanguageNote, type Locale, type RoutePath } from "./i18n";
 
 const whatsappBaseUrl = "https://wa.me/59899398189";
 const createWhatsappUrl = (message: string) => `${whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
@@ -22,61 +23,78 @@ export const mapsUrl = "https://maps.app.goo.gl/PDBjZ9HrrVPdx9uJ8";
 export const facebookUrl = "https://www.facebook.com/share/1ERgdoo4Em/";
 export const instagramUrl = "https://www.instagram.com/ddonpedroo/";
 
+export function localizeWhatsappHref(locale: Locale, href: string) {
+  if (locale === "es") return href;
+  try {
+    const url = new URL(href);
+    if (url.hostname !== "wa.me") return href;
+    const original = url.searchParams.get("text") ?? "";
+    const greeting = choose(locale, "", "Hello! I'd like to enquire about your products.", "Olá! Gostaria de consultar seus produtos.");
+    return createWhatsappUrl(`${greeting}\n\n${spanishLanguageNote(locale)}\n${original}`);
+  } catch { return href; }
+}
+
 type PageName = "inicio" | "productos" | "elaboraciones" | "calculadora" | "especiales" | "vegano" | "nosotros" | "contacto";
 
-const navigation: { key: PageName; label: string; href: string }[] = [
-  { key: "inicio", label: "Inicio", href: "/" },
-  { key: "productos", label: "Productos", href: "/productos" },
-  { key: "elaboraciones", label: "Elaboraciones", href: "/elaboraciones" },
-  { key: "especiales", label: "Opciones", href: "/especiales" },
-  { key: "vegano", label: "Línea veggie", href: "/vegano" },
-  { key: "calculadora", label: "Calculadora", href: "/calculadora" },
-  { key: "nosotros", label: "Nosotros", href: "/nosotros" },
-  { key: "contacto", label: "Contacto", href: "/contacto" },
+const navigation: { key: PageName; label: readonly [string, string, string]; href: RoutePath }[] = [
+  { key: "inicio", label: ["Inicio", "Home", "Início"], href: "/" },
+  { key: "productos", label: ["Productos", "Products", "Produtos"], href: "/productos" },
+  { key: "elaboraciones", label: ["Elaboraciones", "Specialties", "Especialidades"], href: "/elaboraciones" },
+  { key: "especiales", label: ["Opciones", "Special options", "Opções"], href: "/especiales" },
+  { key: "vegano", label: ["Línea veggie", "Plant-based", "Linha veggie"], href: "/vegano" },
+  { key: "calculadora", label: ["Calculadora", "Calculator", "Calculadora"], href: "/calculadora" },
+  { key: "nosotros", label: ["Nosotros", "About us", "Sobre nós"], href: "/nosotros" },
+  { key: "contacto", label: ["Contacto", "Contact", "Contato"], href: "/contacto" },
 ];
 
-export function SiteHeader({ active }: { active: PageName }) {
+export function SiteHeader({ active, locale = "es", currentPath }: { active: PageName; locale?: Locale; currentPath?: RoutePath }) {
+  const path = currentPath ?? navigation.find(item => item.key === active)?.href ?? "/";
+  const text = (es: string, en: string, pt: string) => choose(locale, es, en, pt);
+  const nav = () => navigation.map(item => <a className={active === item.key ? "active" : ""} aria-current={active === item.key ? "page" : undefined} href={localePath(locale, item.href)} key={item.key}>{choose(locale, ...item.label)}</a>);
   return (
     <>
       <div className="info-bar">
         <span className="info-location">Sarandí 669 · Pan de Azúcar</span>
-        <StoreStatus />
-        <a href="tel:+59899398189"><span>Pedidos y consultas: </span>099 398 189</a>
+        <StoreStatus locale={locale} />
+        <div className="info-actions">
+          <a className="info-contact" href="tel:+59899398189"><span>{text("Pedidos y consultas: ", "Orders: ", "Pedidos: ")}</span>099 398 189</a>
+          <nav className="language-switch" aria-label={text("Idioma", "Language", "Idioma")}>
+            {locales.map(lang => <a key={lang} lang={localeTag(lang)} hrefLang={localeTag(lang)} href={localePath(lang, path)} className={lang === locale ? "active" : ""} aria-current={lang === locale ? "true" : undefined} title={languageName(lang)} aria-label={languageName(lang)}>{lang.toUpperCase()}</a>)}
+          </nav>
+        </div>
       </div>
       <header className="topbar">
-        <a className="brand" href={withBasePath("/")} aria-label="Ir al inicio">
-          <img src={withBasePath("/logo-don-pedro.png")} alt="Carnicería Don Pedro" />
+        <a className="brand" href={localePath(locale, "/")} aria-label={text("Ir al inicio", "Go to home", "Ir ao início")}>
+          <img src={withBasePath("/logo-don-pedro-display.webp")} alt="Carnicería Don Pedro" width="384" height="269" />
           <span>Don Pedro</span>
         </a>
-        <nav aria-label="Navegación principal">
-          {navigation.map((item) => <a className={active === item.key ? "active" : ""} href={withBasePath(item.href)} key={item.key}>{item.label}</a>)}
-        </nav>
-        <a className="button button-small" href={whatsappUrl}>Hacer un pedido</a>
+        <nav aria-label={text("Navegación principal", "Main navigation", "Navegação principal")}>{nav()}</nav>
+        <a className="button button-small" href={localePath(locale, "/pedido")}>{text("Hacer un pedido", "Build an order", "Monte seu pedido")}</a>
       </header>
-      <nav className="mobile-nav" aria-label="Navegación móvil">
-        {navigation.map((item) => <a className={active === item.key ? "active" : ""} href={withBasePath(item.href)} key={item.key}>{item.label}</a>)}
-      </nav>
+      <nav className="mobile-nav" aria-label={text("Navegación móvil", "Mobile navigation", "Navegação móvel")}>{nav()}</nav>
     </>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "es" }: { locale?: Locale }) {
+  const text = (es: string, en: string, pt: string) => choose(locale, es, en, pt);
   return (
     <footer>
-      <div className="footer-brand"><img src={withBasePath("/logo-don-pedro.png")} alt="Carnicería Don Pedro" /><p>Frescura, calidad y atención de confianza.</p></div>
+      <div className="footer-brand"><img src={withBasePath("/logo-don-pedro-display.webp")} alt="Carnicería Don Pedro" width="384" height="269" loading="lazy" /><p>{text("Frescura, calidad y atención de confianza.", "Freshness, quality and service you can trust.", "Frescor, qualidade e atendimento de confiança.")}</p></div>
       <div className="footer-links">
-        <div><strong>Contacto</strong><a href="tel:+59899398189">099 398 189</a><a href={whatsappUrl}>WhatsApp</a></div>
-        <div><strong>Seguinos</strong><a href={facebookUrl} target="_blank" rel="noreferrer">Facebook</a><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a></div>
-        <div><strong>Dirección</strong><a href={mapsUrl} target="_blank" rel="noreferrer">Sarandí 669<br />Pan de Azúcar</a></div>
+        <div><strong>{text("Contacto", "Contact", "Contato")}</strong><a href="tel:+59899398189">099 398 189</a><a href={localizeWhatsappHref(locale, whatsappUrl)}>WhatsApp</a></div>
+        <div><strong>{text("Seguinos", "Follow us", "Siga-nos")}</strong><a href={facebookUrl} target="_blank" rel="noreferrer">Facebook</a><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a></div>
+        <div><strong>{text("Dirección", "Address", "Endereço")}</strong><a href={mapsUrl} target="_blank" rel="noreferrer">Sarandí 669<br />Pan de Azúcar</a></div>
       </div>
       <p className="copyright">© 2026 Carnicería Don Pedro</p>
     </footer>
   );
 }
 
-export function WhatsappFloat() {
+export function WhatsappFloat({ locale = "es" }: { locale?: Locale }) {
+  const label = choose(locale, "Consultar por WhatsApp", "Ask via WhatsApp", "Consultar pelo WhatsApp");
   return (
-    <a className="whatsapp-float" href={whatsappUrl} aria-label="Consultar por WhatsApp" title="Consultar por WhatsApp">
+    <a className="whatsapp-float" href={localizeWhatsappHref(locale, whatsappUrl)} aria-label={label} title={label}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" />
         <path d="M8.2 7.7c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.2.7l-.6.7c-.2.2-.1.4 0 .6.7 1.2 1.8 2.2 3.1 2.8.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l1.9.9c.3.1.4.3.4.5 0 .4-.2 1.4-.8 1.9-.6.5-1.4.8-2.4.6-1.2-.3-2.8-.9-4.4-2.3-1.3-1.2-2.3-2.7-2.8-4-.5-1.3-.1-2.4.3-3Z" />
