@@ -647,7 +647,7 @@ footer { padding:65px clamp(28px,7vw,110px) 25px; color:#d8c8bd; background:#211
   .cooking-guide-links a { font-size:13px; padding:9px 12px; }
   .pickup-fields { grid-template-columns:1fr; }
   .order-group li button { min-width:76px; }
-  html[lang="pt-BR"] .hero h1,html[lang="en"] .hero h1 { font-size:clamp(41px,10vw,49px); }
+  html[lang="en"] .hero h1 { font-size:clamp(41px,10vw,49px); }
 }
 
 /* Private analytics consent is only visible when a measurement ID is configured. */
@@ -696,6 +696,6 @@ footer { padding:65px clamp(28px,7vw,110px) 25px; color:#d8c8bd; background:#211
   .info-bar .store-status { max-width:100%; justify-content:center; text-align:center; font-size:11px; }
   .store-status small { font-size:11px; }
   .info-actions { width:100%; justify-content:center; }
-  .language-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; width:100%; max-width:390px; padding:0; border-left:0; }
+  .language-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; width:100%; max-width:260px; padding:0; border-left:0; }
   .info-bar .language-switch a { min-height:34px; padding:7px 4px; font-size:12px; }
 }

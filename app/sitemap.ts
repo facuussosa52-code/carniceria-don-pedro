@@ -12,6 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: url(locale, path), lastModified,
     changeFrequency: path === "/" ? "weekly" as const : "monthly" as const,
     priority: path === "/" ? 1 : 0.8,
-    alternates: { languages: { "es-UY": url("es", path), en: url("en", path), "pt-BR": url("pt", path) } },
+    alternates: { languages: { "es-UY": url("es", path), en: url("en", path) } },
   })));
 }

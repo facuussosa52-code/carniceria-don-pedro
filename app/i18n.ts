@@ -1,8 +1,10 @@
 import { basePath, withBasePath } from "./base-path";
 
 export type Locale = "es" | "en" | "pt";
-export const locales: readonly Locale[] = ["es", "en", "pt"];
-export const intlLocales: readonly Locale[] = ["en", "pt"];
+// Portuguese copy is retained for a possible future review, but only these
+// two locales are published or offered in the language selector.
+export const locales: readonly Locale[] = ["es", "en"];
+export const intlLocales: readonly Locale[] = ["en"];
 export const isLocale = (value: string): value is Locale => locales.includes(value as Locale);
 export const choose = (locale: Locale, es: string, en: string, pt: string) => locale === "en" ? en : locale === "pt" ? pt : es;
 export const localeTag = (locale: Locale) => choose(locale, "es-UY", "en", "pt-BR");

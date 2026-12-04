@@ -6,7 +6,7 @@ Incluye información del comercio, productos, opciones especiales, contacto y un
 
 Se publica automáticamente con GitHub Pages desde la rama `main`.
 
-La web se exporta en tres idiomas. Las rutas en español conservan sus URL originales; las versiones en inglés y portugués brasileño usan los prefijos `/en/` y `/pt/`. La copia editorial en español está en `app/views`, las traducciones de páginas en `app/page-translations.ts` y el catálogo compartido en `app/pedido/catalog.ts`. El pedido se guarda de forma local en el dispositivo y permite elegir un retiro según los horarios habituales. Los pedidos se confirman por WhatsApp, sin cobros en la web.
+La web se exporta en dos idiomas. Las rutas en español conservan sus URL originales y las versiones en inglés usan el prefijo `/en/`. La traducción al portugués queda reservada en el código para una posible revisión futura y no se publica. La copia editorial en español está en `app/views`, las traducciones de páginas en `app/page-translations.ts` y el catálogo compartido en `app/pedido/catalog.ts`. El pedido se guarda de forma local en el dispositivo y permite elegir un retiro según los horarios habituales. Los pedidos se confirman por WhatsApp, sin cobros en la web.
 
 ## Estadísticas opcionales
 

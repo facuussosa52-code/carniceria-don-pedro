@@ -5,10 +5,10 @@ import { renderPage, pageMetadata } from "../../render-page";
 type Params = { locale: string; slug?: string[] };
 export const dynamicParams = false;
 export function generateStaticParams() { return routePaths.map(path => ({ slug: path === "/" ? [] : [path.slice(1)] })); }
-function resolve(params: Params): { locale: "en" | "pt"; path: RoutePath } {
+function resolve(params: Params): { locale: "en"; path: RoutePath } {
   const locale = params.locale;
   const path = "/" + (params.slug ?? []).join("/");
-  if ((locale !== "en" && locale !== "pt") || !routePaths.includes(path as RoutePath)) notFound();
+  if (locale !== "en" || !routePaths.includes(path as RoutePath)) notFound();
   return { locale, path: path as RoutePath };
 }
 export async function generateMetadata({ params }: { params: Promise<Params> }) {

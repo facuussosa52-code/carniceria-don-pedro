@@ -61,7 +61,7 @@ export function pageMetadata(locale: Locale, path: RoutePath): Metadata {
   const canonical = canonicalPath(locale);
   return {
     title, description,
-    alternates: { canonical, languages: { "es-UY": canonicalPath("es"), en: canonicalPath("en"), "pt-BR": canonicalPath("pt"), "x-default": canonicalPath("es") } },
+    alternates: { canonical, languages: { "es-UY": canonicalPath("es"), en: canonicalPath("en"), "x-default": canonicalPath("es") } },
     openGraph: { title, description, url: canonical, siteName: "Carnicería Don Pedro", locale: choose(locale, "es_UY", "en_US", "pt_BR"), type: "website", images: ["/images/local-don-pedro-clean.webp"] },
   };
 }
