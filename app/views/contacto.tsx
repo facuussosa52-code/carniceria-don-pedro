@@ -25,6 +25,11 @@ export default function ContactoPage() {
         <div className="hours-card"><p className="section-kicker light">Horarios</p><h3>Cuando quieras,<br />acá estamos.</h3><div className="hours-list">{hours.map(([day,time]) => <div className={day === "Martes" ? "closed" : ""} key={day}><span>{day}</span><strong>{time}</strong></div>)}</div><a className="phone-link" href="tel:+59899398189">099 398 189</a></div>
       </section>
 
+      <section className="payment-section" id="medios-de-pago" aria-labelledby="payment-heading">
+        <div><p className="section-kicker">Comprá con tranquilidad</p><h2 id="payment-heading">Medios de pago en el local</h2><p>Aceptamos todas las tarjetas de crédito y Sodexo. El pago se realiza en el local.</p></div>
+        <ul className="payment-brands" aria-label="Medios de pago aceptados"><li>Visa</li><li>Mastercard</li><li>Sodexo</li></ul>
+      </section>
+
       <section className="contact-strip">
         <div className="contact-intro"><p className="section-kicker">Hablemos</p><h2>Elegí cómo<br /><em>contactarnos.</em></h2></div>
         <div className="contact-links">

@@ -1,10 +1,12 @@
 import { catalogItems, type Unit } from "./catalog";
 import { montevideoDate } from "../opening-hours";
 
-export type Selection = { quantity: number; unit: Unit };
+export type Selection = { quantity: number; unit: Unit; note?: string };
 export type SavedOrder = { selections: Record<string, Selection>; pickupDate: string; pickupTime: string };
 export const orderStorageKey = "don-pedro-order-v1";
 export const emptyOrder = (): SavedOrder => ({ selections: {}, pickupDate: "", pickupTime: "" });
+export const orderNoteLimit = 140;
+export const cleanOrderNote = (value: unknown): string => typeof value === "string" ? value.replace(/[\r\n\t]+/g, " ").slice(0, orderNoteLimit) : "";
 
 export function validQuantity(selection: Selection) {
   return Number.isFinite(selection.quantity) && (selection.unit === "kg"
@@ -21,7 +23,8 @@ export function parseSavedOrder(raw: string | null, now: Date): SavedOrder {
     for (const item of catalogItems) {
       const value = data.selections?.[item.id];
       if (value && item.units.includes(value.unit) && typeof value.quantity === "number" && validQuantity(value)) {
-        order.selections[item.id] = { quantity: value.quantity, unit: value.unit };
+        const note = cleanOrderNote(value.note);
+        order.selections[item.id] = { quantity: value.quantity, unit: value.unit, ...(note ? { note } : {}) };
       }
     }
     if (typeof data.pickupDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(data.pickupDate) && data.pickupDate >= montevideoDate(now)) {

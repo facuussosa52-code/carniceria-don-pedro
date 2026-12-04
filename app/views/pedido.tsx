@@ -15,7 +15,7 @@ export default function PedidoPage() {
       <p className="breadcrumb"><a href={withBasePath("/")}>Inicio</a><span>/</span>Armá tu pedido</p>
       <p className="section-kicker">Elegí a tu medida</p>
       <h1>Armá tu <em>pedido.</em></h1>
-      <p>Elegí los productos y cantidades. Nosotros te confirmamos el precio y la disponibilidad.</p>
+      <p>Elegí los productos, las cantidades y cómo los querés. Nosotros te confirmamos el precio y la disponibilidad.</p>
     </section>
     <OrderBuilder />
     <section className="order-custom"><div><h2>¿Buscás algo más?</h2><p>Contanos qué necesitás y te ayudamos.</p></div><a className="button" href={whatsappUrl}>Consultar por WhatsApp</a></section>

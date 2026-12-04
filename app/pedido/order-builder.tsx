@@ -2,14 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { photoProps } from "../photos";
-import { choose, localeTag, spanishLanguageNote, type Locale } from "../i18n";
+import { choose, localeTag, localePath, type Locale } from "../i18n";
 import { montevideoDate, pickupSlots } from "../opening-hours";
 import { catalogGroups, catalogItems, groupName, itemName, matchesPreparation, matchesSearch, preparations, preparationName, type CategoryKey, type OrderItem, type Preparation, type Unit } from "./catalog";
-import { emptyOrder, orderStorageKey, parseSavedOrder, validQuantity, type SavedOrder, type Selection } from "./order-state";
+import { cleanOrderNote, emptyOrder, orderNoteLimit, orderStorageKey, parseSavedOrder, validQuantity, type SavedOrder, type Selection } from "./order-state";
+import { buildOrderMessage, formatQuantity } from "./order-message";
 
 type GroupFilter = CategoryKey | "todos";
-const formatQuantity = (quantity: number, unit: Unit, locale: Locale = "es") =>
-  `${quantity.toLocaleString(localeTag(locale), { maximumFractionDigits: 2 })} ${unit === "kg" ? "kg" : quantity === 1 ? choose(locale, "unidad", "unit", "unidade") : choose(locale, "unidades", "units", "unidades")}`;
 
 export function OrderBuilder({ locale = "es" }: { locale?: Locale }) {
   const t = (es: string, en: string, pt: string) => choose(locale, es, en, pt);
@@ -58,19 +57,7 @@ export function OrderBuilder({ locale = "es" }: { locale?: Locale }) {
   const slots = pickupDate && now ? pickupSlots(pickupDate, now) : [];
   const dateValid = !pickupDate || (Boolean(now) && slots.length > 0 && (!pickupTime || slots.includes(pickupTime)));
   const complete = ready && selected.length > 0 && selected.every(item => validQuantity(selections[item.id])) && dateValid;
-  const dateLabel = pickupDate.split("-").reverse().join("/");
-  const message = [
-    ...(locale !== "es" ? [t("", "Hello! I'd like to enquire about this order:", "Olá! Gostaria de consultar este pedido:"), ...selected.map(item => `• ${itemName(locale, item)}: ${formatQuantity(selections[item.id].quantity, selections[item.id].unit, locale)}`), pickupDate ? `Pickup date: ${dateLabel}${pickupTime ? ` at ${pickupTime}` : ""}` : "Pickup: to be arranged", "Could you confirm the price and availability? Thank you!", "", spanishLanguageNote(locale), ""] : []),
-    "¡Hola! Quisiera consultar por este pedido de Carnicería Don Pedro:",
-    "",
-    ...selected.map(item => `• ${item.name}: ${formatQuantity(selections[item.id].quantity, selections[item.id].unit)}`),
-    "",
-    pickupDate ? `Día de retiro preferido: ${dateLabel}` : "Día de retiro: a coordinar",
-    pickupDate && pickupTime ? `Hora de retiro preferida: ${pickupTime}` : "Hora de retiro: a coordinar",
-    "",
-    "¿Me podrían confirmar disponibilidad, precio y horario de retiro? Muchas gracias.",
-  ].join("\n");
-  const href = `https://wa.me/59899398189?text=${encodeURIComponent(message)}`;
+  const href = `https://wa.me/59899398189?${new URLSearchParams({ text: buildOrderMessage(order, locale) })}`;
   function add(item: OrderItem) {
     setOrder(current => current.selections[item.id] ? current : { ...current, selections: { ...current.selections, [item.id]: { quantity: 1, unit: item.units[0] } } });
   }
@@ -97,7 +84,7 @@ export function OrderBuilder({ locale = "es" }: { locale?: Locale }) {
   function updatePickupDate(value: string) {
     setOrder(current => current.pickupDate === value ? current : { ...current, pickupDate: value, pickupTime: "" });
   }
-  const emptyText = t("Agregá los productos que quieras encargar. Podrás elegir la cantidad de cada uno.", "Add the products you want. You can choose the quantity of each.", "Adicione os produtos que deseja encomendar. Você pode escolher a quantidade de cada um.");
+  const emptyText = t("Agregá los productos que quieras encargar. Podrás elegir las cantidades y decirnos cómo los querés.", "Add the products you want. You can choose the quantities and tell us how you'd like them prepared.", "Adicione os produtos, escolha as quantidades e diga como deseja prepará-los.");
   const selectionTitle = t("Mi selección", "My selection", "Minha seleção");
   return (
     <div className="order-builder">
@@ -152,10 +139,11 @@ export function OrderBuilder({ locale = "es" }: { locale?: Locale }) {
                   <label><span>{t("Cantidad", "Quantity", "Quantidade")}</span><input aria-label={`${t("Cantidad de", "Quantity of", "Quantidade de")} ${name}`} aria-invalid={!validQuantity(selection)} type="number" inputMode="decimal" lang={localeTag(locale)} min={selection.unit === "kg" ? 0.25 : 1} step={selection.unit === "kg" ? 0.01 : 1} value={selection.quantity || ""} onChange={event => update(item.id, { ...selection, quantity: Number(event.target.value) })} /></label>
                   <label><span>{t("Medida", "Unit", "Unidade")}</span><select aria-label={`${t("Medida de", "Unit for", "Unidade de")} ${name}`} value={selection.unit} onChange={event => {
                     const unit = event.target.value as Unit;
-                    update(item.id, { quantity: unit === "unidad" ? Math.max(1, Math.ceil(selection.quantity)) : Math.max(0.25, selection.quantity), unit });
+                    update(item.id, { ...selection, quantity: unit === "unidad" ? Math.max(1, Math.ceil(selection.quantity)) : Math.max(0.25, selection.quantity), unit });
                   }}>{item.units.map(unit => <option key={unit} value={unit}>{unit === "kg" ? "kg" : t("unidades", "units", "unidades")}</option>)}</select></label>
                 </div>
                 {!validQuantity(selection) && <p className="quantity-warning">{t("Ingresá una cantidad válida.", "Enter a valid quantity.", "Digite uma quantidade válida.")}</p>}
+                <label className="order-item-note"><span>{t("¿Cómo lo querés? (opcional)", "How would you like it? (optional)", "Como você prefere? (opcional)")}</span><input type="text" aria-label={`${t("Indicaciones para", "Special instructions for", "Instruções para")} ${name}`} maxLength={orderNoteLimit} value={selection.note ?? ""} onChange={event => update(item.id, { ...selection, note: cleanOrderNote(event.target.value) })} placeholder={t("Ej.: corte fino, en cubos, por separado…", "E.g. thinly sliced, diced, packed separately…", "Ex.: fatias finas, cubos, separado…")} /></label>
               </li>;
             })}
           </ul>
@@ -177,6 +165,7 @@ export function OrderBuilder({ locale = "es" }: { locale?: Locale }) {
           </>
         }
         <p className="order-note">{t("Confirmamos el pedido y el retiro por WhatsApp. Sin cobros en la web.", "We confirm the order and pickup via WhatsApp. No online payments.", "Confirmamos o pedido e a retirada pelo WhatsApp. Sem pagamento online.")}{locale !== "es" && <small className="order-language-note">{t("", "The order details are also written in Spanish for our team.", "Os detalhes do pedido também são escritos em espanhol para nossa equipe.")}</small>}</p>
+        <a className="order-payment-link" href={localePath(locale, "/contacto#medios-de-pago")}>{t("Medios de pago en el local", "Payment methods in store", "Formas de pagamento na loja")}</a>
         {complete ? <a className="button order-send" href={href} data-analytics-category="pedido_personalizado">{t("Enviar consulta por WhatsApp", "Send enquiry via WhatsApp", "Enviar consulta pelo WhatsApp")}</a> : <button className="button order-send" type="button" disabled>{t("Enviar consulta por WhatsApp", "Send enquiry via WhatsApp", "Enviar consulta pelo WhatsApp")}</button>}
         <a className="order-back-to-catalog" href="#catalogo-pedido">{t("Seguir eligiendo productos", "Continue choosing products", "Continuar escolhendo produtos")}</a>
       </aside>

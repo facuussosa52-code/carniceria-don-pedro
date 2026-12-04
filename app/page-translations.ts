@@ -3,6 +3,11 @@ import type { Locale } from "./i18n";
 // Keep the Spanish original as the authoritative copy. English and Brazilian
 // Portuguese are written for visitors, not word-for-word machine translations.
 const dictionary: Record<string, readonly [string, string]> = {
+  "Comprá con tranquilidad": ["Shop with confidence", "Compre com tranquilidade"],
+  "Medios de pago en el local": ["Payment methods in store", "Formas de pagamento na loja"],
+  "Aceptamos todas las tarjetas de crédito y Sodexo. El pago se realiza en el local.": ["We accept all credit cards and Sodexo. Payment is made in store.", "Aceitamos todos os cartões de crédito e Sodexo. O pagamento é feito na loja."],
+  "Medios de pago aceptados": ["Accepted payment methods", "Formas de pagamento aceitas"],
+  "Elegí los productos, las cantidades y cómo los querés. Nosotros te confirmamos el precio y la disponibilidad.": ["Choose the products, quantities and how you would like them prepared. We'll confirm the price and availability.", "Escolha os produtos, as quantidades e como deseja prepará-los. Confirmaremos o preço e a disponibilidade."],
   "Tu opinión cuenta": ["Your opinion matters", "Sua opinião conta"],
   "¿Qué te gustaría encontrar en Don Pedro?": ["What would you like to see at Don Pedro?", "O que você gostaria de encontrar no Don Pedro?"],
   "Nos gusta escucharte. Contanos qué producto te gustaría sumar a nuestra selección.": ["We love hearing from you. Tell us which product you'd like us to add to our selection.", "Gostamos de ouvir você. Conte qual produto gostaria de ver em nossa seleção."],

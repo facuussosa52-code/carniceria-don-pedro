@@ -88,7 +88,7 @@ export function SiteFooter({ locale = "es" }: { locale?: Locale }) {
   const text = (es: string, en: string, pt: string) => choose(locale, es, en, pt);
   return (
     <footer>
-      <div className="footer-brand"><img {...photoProps("/logo-don-pedro-display.webp", "160px")} alt="Carnicería Don Pedro" loading="lazy" /><p>{text("Frescura, calidad y atención de confianza.", "Freshness, quality and service you can trust.", "Frescor, qualidade e atendimento de confiança.")}</p></div>
+      <div className="footer-brand"><img {...photoProps("/logo-don-pedro-display.webp", "160px")} alt="Carnicería Don Pedro" loading="lazy" /><p>{text("Frescura, calidad y atención de confianza.", "Freshness, quality and service you can trust.", "Frescor, qualidade e atendimento de confiança.")}</p><a className="footer-payment-link" href={localePath(locale, "/contacto#medios-de-pago")}><strong>{text("Medios de pago", "Payment methods", "Formas de pagamento")}</strong><span>Visa · Mastercard · Sodexo</span></a></div>
       <div className="footer-links">
         <div><strong>{text("Contacto", "Contact", "Contato")}</strong><a href="tel:+59899398189">099 398 189</a><a href={localizeWhatsappHref(locale, whatsappUrl)}>WhatsApp</a><a href={localePath(locale, "/contacto#sugerencias")}>{text("Sugerir un producto", "Suggest a product", "Sugerir um produto")}</a></div>
         <div><strong>{text("Seguinos", "Follow us", "Siga-nos")}</strong><a href={facebookUrl} target="_blank" rel="noreferrer">Facebook</a><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a></div>
