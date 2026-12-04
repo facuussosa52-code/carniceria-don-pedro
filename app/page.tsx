@@ -174,7 +174,7 @@ export default function Home() {
           <article><span aria-hidden="true">✓</span><div><h3>Comercio responsable</h3><p>Compromiso con el orden, el cuidado y una atención clara.</p></div></article>
           <article><span aria-hidden="true">✓</span><div><h3>Cuidado e higiene</h3><p>Buenas prácticas en la preparación y conservación de los productos.</p></div></article>
           <figure className="permit-qr-card">
-            <img src={withBasePath("/images/habilitacion-inac-4e257f.webp")} alt="Código QR oficial de la habilitación INAC 4E257F de Carnicería Don Pedro" />
+            <img src={withBasePath("/images/habilitacion-inac-4e257f-reconstruida.webp")} alt="Código QR oficial de la habilitación INAC 4E257F de Carnicería Don Pedro" />
             <figcaption><h3>Habilitación de INAC</h3><p>Escaneá este QR con la cámara de tu celular para comprobarla directamente. No necesitás usuario ni contraseña.</p><strong>Código 4E257F</strong></figcaption>
           </figure>
         </div>
