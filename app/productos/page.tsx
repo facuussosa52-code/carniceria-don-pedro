@@ -1,4 +1,4 @@
-import { SiteFooter, SiteHeader, whatsappUrl } from "../site-components";
+import { SiteFooter, SiteHeader, productConsultationUrl } from "../site-components";
 import { withBasePath } from "../base-path";
 
 export const metadata = {
@@ -26,8 +26,8 @@ export default function ProductosPage() {
           <p className="breadcrumb"><a href={withBasePath("/")}>Inicio</a><span>/</span>Productos</p>
           <p className="section-kicker light">Nuestros productos</p>
           <h1>Todo lo que necesitás<br /><em>para comer bien.</em></h1>
-          <p>Cortes frescos, preparaciones de la casa y buenos acompañamientos. Consultanos por precios y disponibilidad del día.</p>
-          <a className="button page-hero-button" href={whatsappUrl}>Consultar por WhatsApp <span aria-hidden="true">→</span></a>
+          <p>Explorá nuestros cortes y elegí lo que necesitás para tu próxima comida.</p>
+          <a className="button page-hero-button" href={withBasePath("/pedido")}>Armá tu pedido</a>
         </div>
         <div className="page-hero-side product-hero-side"><span>Selección</span><strong>Frescura<br />y variedad</strong><p>Te asesoramos para que lleves el corte y la cantidad ideal para cada ocasión.</p></div>
       </section>
@@ -38,7 +38,8 @@ export default function ProductosPage() {
           {categories.map((category) => (
             <article className="catalog-card" key={category.number}>
               <figure className="catalog-photo"><img src={withBasePath(category.image)} alt={category.alt} loading="lazy" /></figure>
-              <span>{category.number}</span><h3>{category.title}</h3><p>{category.copy}</p><strong>{category.items}</strong>
+              <h3>{category.title}</h3><p>{category.copy}</p><strong>{category.items}</strong>
+              <a className="category-consult" href={productConsultationUrl(category.title)} data-analytics-category={category.title}>Consultar por WhatsApp</a>
             </article>
           ))}
         </div>

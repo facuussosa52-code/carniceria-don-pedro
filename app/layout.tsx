@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { WhatsappFloat } from "./site-components";
+import { Analytics } from "./analytics";
 import { withBasePath } from "./base-path";
 import "./globals.css";
 
@@ -60,5 +61,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es"><body className={geist.variable}>{children}<WhatsappFloat /></body></html>;
+  return <html lang="es"><body className={geist.variable}>{children}<WhatsappFloat /><Analytics /></body></html>;
 }

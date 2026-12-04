@@ -1,4 +1,4 @@
-import { SiteFooter, SiteHeader, whatsappUrl } from "../site-components";
+import { SiteFooter, SiteHeader, productConsultationUrl } from "../site-components";
 import { withBasePath } from "../base-path";
 
 export const metadata = {
@@ -43,10 +43,10 @@ export default function ElaboracionesPage() {
           <p className="breadcrumb"><a href={withBasePath("/")}>Inicio</a><span>/</span>Elaboraciones</p>
           <p className="section-kicker">Hecho en Don Pedro</p>
           <h1>Elaboraciones de<br /><em>nuestra casa.</em></h1>
-          <p>Preparamos productos caseros con dedicación, buscando que te lleves opciones prácticas, sabrosas y listas para cocinar.</p>
-          <a className="button" href={whatsappUrl}>Consultar disponibilidad <span aria-hidden="true">→</span></a>
+          <p>Chorizos, milanesas, arrollados y rellenos hechos en nuestro local.</p>
+          <a className="button" href={withBasePath("/pedido?categoria=elaboraciones")}>Armá tu pedido</a>
         </div>
-        <div className="page-hero-side special-side"><span>Elaboración propia</span><strong>Hecho con<br />dedicación</strong><p>Chorizos, milanesas, arrollados, rellenos y otras preparaciones disponibles en el local.</p></div>
+        <figure className="page-photo-side house-hero-photo"><img src={withBasePath("/images/especiales-chorizos-nuevo.webp")} alt="Chorizos de elaboración propia de Don Pedro" /></figure>
       </section>
 
       <section className="house-catalog">
@@ -59,12 +59,13 @@ export default function ElaboracionesPage() {
               <figure><img src={withBasePath(item.image)} alt={item.alt} loading="lazy" /></figure>
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
+              <a className="category-consult" href={productConsultationUrl(item.title)} data-analytics-category={item.title}>Consultar por WhatsApp</a>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="page-cta"><p>Consultá por las opciones del día</p><h2>Elegí tu elaboración favorita</h2><a className="button" href={whatsappUrl}>Escribir por WhatsApp <span aria-hidden="true">→</span></a></section>
+      <section className="page-cta"><h2>Elegí tu elaboración favorita</h2><a className="button" href={withBasePath("/pedido?categoria=elaboraciones")}>Preparar pedido</a></section>
       <SiteFooter />
     </main>
   );

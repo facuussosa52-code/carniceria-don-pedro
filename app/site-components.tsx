@@ -1,7 +1,10 @@
 import { withBasePath } from "./base-path";
+import { StoreStatus } from "./store-status";
 
 const whatsappBaseUrl = "https://wa.me/59899398189";
 const createWhatsappUrl = (message: string) => `${whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
+export const productConsultationUrl = (product: string) =>
+  createWhatsappUrl(`¡Hola! Quisiera consultar por ${product}. ¿Me podrían informar disponibilidad y precio? Muchas gracias.`);
 
 export const whatsappUrl = createWhatsappUrl(
   "Buenos días, espero que se encuentren bien. Estoy interesado en: ",
@@ -36,8 +39,9 @@ export function SiteHeader({ active }: { active: PageName }) {
   return (
     <>
       <div className="info-bar">
-        <span>Sarandí 669 · Pan de Azúcar</span>
-        <a href="tel:+59899398189">Pedidos y consultas: 099 398 189</a>
+        <span className="info-location">Sarandí 669 · Pan de Azúcar</span>
+        <StoreStatus />
+        <a href="tel:+59899398189"><span>Pedidos y consultas: </span>099 398 189</a>
       </div>
       <header className="topbar">
         <a className="brand" href={withBasePath("/")} aria-label="Ir al inicio">

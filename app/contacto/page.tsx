@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader, facebookUrl, instagramUrl, mapsUrl, whatsappUrl } from "../site-components";
 import { withBasePath } from "../base-path";
+import { displayHours } from "../opening-hours";
 
 export const metadata = {
   title: "Contacto | Carnicería Don Pedro",
@@ -7,12 +8,7 @@ export const metadata = {
   alternates: { canonical: "/contacto" },
 };
 
-const hours = [
-  ["Lunes", "7:00–13:00 · 16:00–20:30"],
-  ["Martes", "Cerrado"],
-  ["Miércoles a sábado", "7:00–13:00 · 16:00–20:30"],
-  ["Domingo", "7:00–13:00"],
-];
+const hours = displayHours;
 
 export default function ContactoPage() {
   return (

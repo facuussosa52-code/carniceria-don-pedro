@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader, mapsUrl, whatsappUrl } from "./site-components";
 import { withBasePath } from "./base-path";
+import { displayHours } from "./opening-hours";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -80,16 +81,11 @@ const reviews = [
 ];
 
 const products = [
-  { number: "01", title: "Asado y cortes con hueso", description: "Cortes frescos para la parrilla, el horno o una comida especial.", items: "Asado · Costilla · Falda y más", image: "/images/asado-nuevo.jpg", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro" },
-  { number: "02", title: "Cortes seleccionados", description: "Cortes elegidos por su calidad, sabor y presentación.", items: "Nalga · Cuadril · Bola de lomo y más", image: "/images/corte-seleccionado-premium.webp", alt: "Corte vacuno seleccionado con hueso en Carnicería Don Pedro" },
+  { title: "Elaboraciones de la casa", items: "Chorizos · Milanesas · Arrollados y más", image: "/images/especiales-chorizos-nuevo.webp", alt: "Chorizos elaborados artesanalmente en Carnicería Don Pedro", href: "/elaboraciones", link: "Ver elaboraciones", label: "Hecho en Don Pedro" },
+  { title: "Carnes y cortes", items: "Vacuno · Cerdo · Achuras y más", image: "/images/asado-nuevo.jpg", alt: "Asado fresco preparado en el mostrador de Carnicería Don Pedro", href: "/productos", link: "Ver todos los cortes", label: "Para cada ocasión" },
 ];
 
-const hours = [
-  ["Lunes", "7:00–13:00 · 16:00–20:30"],
-  ["Martes", "Cerrado"],
-  ["Miércoles a sábado", "7:00–13:00 · 16:00–20:30"],
-  ["Domingo", "7:00–13:00"],
-];
+const permitUrl = "https://inac.uy/habilitacion?hash=9342e543a17d409594ea7654965f7643e762529328c3db493f8fb32ae44e257f,4E257F";
 
 export default function Home() {
   return (
@@ -100,15 +96,12 @@ export default function Home() {
 
       <section className="hero" id="inicio">
         <div className="hero-content">
-          <p className="eyebrow"><span /> Carnicería de confianza</p>
+          <p className="eyebrow"><span /> Carnicería Don Pedro · Pan de Azúcar</p>
           <h1>Calidad que se nota.<br /><em>Sabor que se comparte.</em></h1>
-          <p className="hero-copy">Cortes frescos, elaboraciones caseras y atención cercana para que en tu mesa nunca falte lo mejor.</p>
+          <p className="hero-copy">Carnes seleccionadas y elaboraciones de la casa, preparadas para vos.</p>
           <div className="hero-actions">
             <a className="button" href={whatsappUrl}>Pedir por WhatsApp <span aria-hidden="true">→</span></a>
-            <a className="text-link" href={withBasePath("/productos")}>Conocé nuestros productos <span>→</span></a>
-          </div>
-          <div className="hero-notes" aria-label="Características">
-            <span>Mercadería fresca</span><span>Elaboración propia</span><span>Atención personalizada</span>
+            <a className="text-link" href={withBasePath("/pedido")}>Armá tu pedido</a>
           </div>
         </div>
         <div className="hero-mark">
@@ -117,23 +110,25 @@ export default function Home() {
       </section>
 
       <nav className="quick-nav" aria-label="Accesos rápidos">
-        <a href={withBasePath("/productos")}><span>01</span><div><strong>Carnes y cortes</strong><small>Frescos para cada ocasión</small></div><b aria-hidden="true">→</b></a>
-        <a href={withBasePath("/elaboraciones")}><span>02</span><div><strong>Elaboraciones de la casa</strong><small>Chorizos, milanesas y rellenos</small></div><b aria-hidden="true">→</b></a>
-        <a href="#opiniones"><span>03</span><div><strong>Opiniones</strong><small>La experiencia de nuestros clientes</small></div><b aria-hidden="true">↘</b></a>
-        <a href={withBasePath("/contacto")}><span>04</span><div><strong>Visitanos</strong><small>Dirección, horarios y contacto</small></div><b aria-hidden="true">→</b></a>
+        <a href={withBasePath("/elaboraciones")}><div><strong>Elaboraciones de la casa</strong><small>Chorizos, milanesas y rellenos</small></div></a>
+        <a href={withBasePath("/productos")}><div><strong>Carnes y cortes</strong><small>Encontrá tu corte ideal</small></div></a>
+        <a href="#opiniones"><div><strong>Opiniones</strong><small>Reseñas de nuestros clientes</small></div></a>
+        <a href={withBasePath("/contacto")}><div><strong>Visitanos</strong><small>Dirección y horarios</small></div></a>
       </nav>
 
       <section className="products" id="productos">
         <div className="section-heading">
-          <div><p className="section-kicker light">Elegí lo mejor para tu mesa</p><h2>Todo lo que necesitás, en un solo lugar</h2></div>
-          <p>Cortes frescos, elaboraciones de la casa y buenos acompañamientos. Consultanos por disponibilidad y precios.</p>
+          <div><p className="section-kicker light">Nuestra especialidad</p><h2>Hecho por nosotros.<br /><em>Elegido para vos.</em></h2></div>
         </div>
         <div className="product-grid">
           {products.map((product) => (
-            <article className="product-card" key={product.number}>
-              <figure className="product-photo"><img src={withBasePath(product.image)} alt={product.alt} loading="lazy" /></figure>
-              <span className="product-number">{product.number}</span><div className="product-line" />
-              <h3>{product.title}</h3><p>{product.description}</p><strong>{product.items}</strong>
+            <article className="product-card" key={product.title}>
+              <a className="featured-product-link" href={withBasePath(product.href)}>
+                <figure className="product-photo"><img src={withBasePath(product.image)} alt={product.alt} loading="lazy" /></figure>
+                <span className="featured-product-label">{product.label}</span>
+                <h3>{product.title}</h3><strong>{product.items}</strong>
+                <span className="featured-product-action">{product.link}</span>
+              </a>
             </article>
           ))}
         </div>
@@ -144,8 +139,7 @@ export default function Home() {
         <div className="home-story-copy">
           <p className="section-kicker">Nuestro trabajo</p>
           <h2>Conocemos el oficio.<br /><em>Cuidamos cada pedido.</em></h2>
-          <p>Seleccionamos la mercadería, elaboramos en el local y preparamos cada compra con la atención cercana de una carnicería de barrio.</p>
-          <ul><li>Productos frescos y bien presentados</li><li>Elaboraciones propias</li><li>Asesoramiento para elegir cortes y cantidades</li></ul>
+          <p>Desde la selección de la carne hasta la preparación de tu pedido, cuidamos cada detalle.</p>
           <a className="text-link dark" href={withBasePath("/nosotros")}>Conocé más sobre Don Pedro <span>→</span></a>
         </div>
       </section>
@@ -154,12 +148,11 @@ export default function Home() {
         <div className="service-flow-copy">
           <p className="section-kicker light">Atención completa</p>
           <h2>De la consulta al pedido,<br /><em>todo más simple.</em></h2>
-          <p>Escribinos, te asesoramos y dejamos tu pedido pronto para retirar.</p>
         </div>
         <div className="service-steps" aria-label="Cómo hacer un pedido">
-          <article><span>01</span><div><h3>Contanos qué necesitás</h3><p>Escribinos por WhatsApp o consultanos en el local.</p></div></article>
-          <article><span>02</span><div><h3>Te asesoramos y preparamos</h3><p>Elegimos cortes y cantidades, y dejamos el pedido pronto.</p></div></article>
-          <article><span>03</span><div><h3>Pasás a retirarlo</h3><p>Coordinamos para que tu compra te espere lista.</p></div></article>
+          <article><span>01</span><div><h3>Elegí tus productos</h3><p>Armá tu pedido o escribinos por WhatsApp.</p></div></article>
+          <article><span>02</span><div><h3>Te asesoramos y preparamos</h3><p>Confirmamos juntos los cortes y cantidades.</p></div></article>
+          <article><span>03</span><div><h3>Pasá a retirarlo</h3><p>Tu compra te espera lista.</p></div></article>
         </div>
       </section>
 
@@ -167,15 +160,16 @@ export default function Home() {
         <div className="trust-copy">
           <p className="section-kicker">Confianza y transparencia</p>
           <h2>Tu compra,<br /><em>con tranquilidad.</em></h2>
-          <p>Podés comprobar nuestra habilitación escaneando el QR oficial del Instituto Nacional de Carnes.</p>
-          <span className="permit-status">Habilitación INAC · Código 4E257F</span>
+          <p>Comprobá nuestra habilitación oficial del Instituto Nacional de Carnes.</p>
         </div>
         <div className="trust-cards">
           <article><span aria-hidden="true">✓</span><div><h3>Comercio responsable</h3><p>Compromiso con el orden, el cuidado y una atención clara.</p></div></article>
           <article><span aria-hidden="true">✓</span><div><h3>Cuidado e higiene</h3><p>Buenas prácticas en la preparación y conservación de los productos.</p></div></article>
           <figure className="permit-qr-card">
-            <img src={withBasePath("/images/habilitacion-inac-4e257f-reconstruida.webp")} alt="Código QR oficial de la habilitación INAC 4E257F de Carnicería Don Pedro" />
-            <figcaption><h3>Habilitación de INAC</h3><p>Escaneá este QR con la cámara de tu celular para comprobarla directamente. No necesitás usuario ni contraseña.</p><strong>Código 4E257F</strong></figcaption>
+            <a className="permit-qr-link" href={permitUrl} target="_blank" rel="noopener noreferrer">
+              <img src={withBasePath("/images/habilitacion-inac-4e257f-reconstruida.webp")} alt="Código QR oficial de la habilitación INAC 4E257F de Carnicería Don Pedro" />
+            </a>
+            <figcaption><h3>Habilitación INAC</h3><p>Escaneá el QR o verificala directamente.</p><strong>Código 4E257F</strong><a className="permit-check-link" href={permitUrl} target="_blank" rel="noopener noreferrer">Verificar habilitación</a></figcaption>
           </figure>
         </div>
       </section>
@@ -215,7 +209,7 @@ export default function Home() {
         <div className="hours-card">
           <p className="section-kicker light">Horarios</p><h3>Cuando quieras,<br />acá estamos.</h3>
           <div className="hours-list">
-            {hours.map(([day, time]) => <div className={day === "Martes" ? "closed" : ""} key={day}><span>{day}</span><strong>{time}</strong></div>)}
+            {displayHours.map(([day, time]) => <div className={day === "Martes" ? "closed" : ""} key={day}><span>{day}</span><strong>{time}</strong></div>)}
           </div>
           <a className="phone-link" href="tel:+59899398189">099 398 189</a>
         </div>

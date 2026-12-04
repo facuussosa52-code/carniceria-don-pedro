@@ -155,7 +155,7 @@ export function AsadoCalculator() {
           {result.rows.length > 0 ? result.rows.map((row) => <div key={row.id}><span>{row.label}</span><strong>{formatKg(row.grams)}</strong></div>) : <p>Agregá al menos una persona para ver el cálculo.</p>}
         </div>
         <p className="calculator-note">Es una estimación orientativa. En Don Pedro podemos ayudarte a ajustarla según los cortes, la ocasión y los gustos del grupo.</p>
-        <a className={`button button-light calculator-whatsapp${result.total === 0 ? " disabled" : ""}`} href={result.total > 0 ? whatsappUrl : undefined} aria-disabled={result.total === 0}>Consultar por WhatsApp <span aria-hidden="true">→</span></a>
+        <a className={`button button-light calculator-whatsapp${result.total === 0 ? " disabled" : ""}`} href={result.total > 0 ? whatsappUrl : undefined} data-analytics-category="calculadora" aria-disabled={result.total === 0}>Consultar por WhatsApp <span aria-hidden="true">→</span></a>
       </aside>
     </div>
   );
