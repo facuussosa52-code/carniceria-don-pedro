@@ -59,7 +59,7 @@ export function SiteHeader({ active, locale = "es", currentPath }: { active: Pag
         <div className="info-actions">
           <a className="info-contact" href="tel:+59899398189"><span>{text("Pedidos y consultas: ", "Orders: ", "Pedidos: ")}</span>099 398 189</a>
           <nav className="language-switch" aria-label={text("Idioma", "Language", "Idioma")}>
-            {locales.map(lang => <a key={lang} lang={localeTag(lang)} hrefLang={localeTag(lang)} href={localePath(lang, path)} className={lang === locale ? "active" : ""} aria-current={lang === locale ? "true" : undefined} title={languageName(lang)} aria-label={languageName(lang)}>{lang.toUpperCase()}</a>)}
+            {locales.map(lang => <a key={lang} lang={localeTag(lang)} hrefLang={localeTag(lang)} href={localePath(lang, path)} className={lang === locale ? "active" : ""} aria-current={lang === locale ? "true" : undefined}>{languageName(lang)}</a>)}
           </nav>
         </div>
       </div>

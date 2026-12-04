@@ -581,11 +581,11 @@ footer { padding:65px clamp(28px,7vw,110px) 25px; color:#d8c8bd; background:#211
 .order-custom p { margin:0; color:var(--muted); }
 
 /* Language selection and ordering improvements. */
-.info-actions { display:flex; align-items:center; gap:20px; flex:none; }
+.info-actions { display:flex; align-items:center; gap:16px; flex:none; }
 .info-actions .info-contact { white-space:nowrap; }
-.language-switch { display:flex; align-items:center; gap:3px; border-left:1px solid rgba(255,255,255,.2); padding-left:12px; }
-.language-switch a { display:grid; place-items:center; min-width:30px; min-height:26px; padding:4px 6px; color:#d9c8bf; font-size:11px; line-height:1; font-weight:800; letter-spacing:.04em; border:1px solid transparent; }
-.language-switch a.active { color:white; border-color:#c29a8f; background:rgba(255,255,255,.1); }
+.language-switch { display:flex; align-items:center; gap:4px; border-left:1px solid rgba(255,255,255,.2); padding-left:12px; }
+.language-switch a { display:grid; place-items:center; min-height:32px; padding:6px 9px; color:#f1e6dd; font-size:12px; line-height:1.2; font-weight:750; letter-spacing:0; text-transform:none; white-space:nowrap; border:1px solid rgba(255,255,255,.15); }
+.language-switch a.active { color:white; border-color:#c29a8f; background:rgba(255,255,255,.12); }
 .language-switch a:hover { color:white; background:rgba(255,255,255,.13); }
 .language-switch a:focus-visible { outline:2px solid white; outline-offset:2px; }
 .topbar nav a { white-space:nowrap; }
@@ -681,4 +681,21 @@ footer { padding:65px clamp(28px,7vw,110px) 25px; color:#d8c8bd; background:#211
   .order-group li { padding:11px 12px; font-size:14px; }
   .order-custom { align-items:flex-start; flex-direction:column; }
   .house-hero-photo { min-height:260px; }
+}
+
+/* Each language remains readable without horizontal scrolling at narrow widths. */
+@media (max-width:900px) {
+  .info-bar { gap:12px; padding-inline:18px; }
+  .info-bar .info-location { display:none; }
+  .info-bar .store-status { min-width:0; }
+  .info-actions { gap:10px; }
+}
+@media (max-width:650px) {
+  .info-bar { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; gap:6px; padding:8px 13px; }
+  .info-bar .info-contact { display:none; }
+  .info-bar .store-status { max-width:100%; justify-content:center; text-align:center; font-size:11px; }
+  .store-status small { font-size:11px; }
+  .info-actions { width:100%; justify-content:center; }
+  .language-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; width:100%; max-width:390px; padding:0; border-left:0; }
+  .info-bar .language-switch a { min-height:34px; padding:7px 4px; font-size:12px; }
 }
