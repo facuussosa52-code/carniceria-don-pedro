@@ -1,5 +1,6 @@
 import { StoreStatus } from "./store-status";
 import { photoProps } from "./photos";
+import { ReadingPreference } from "./reading-preference";
 import { choose, languageName, locales, localePath, localeTag, spanishLanguageNote, type Locale, type RoutePath } from "./i18n";
 
 const whatsappBaseUrl = "https://wa.me/59899398189";
@@ -53,6 +54,7 @@ export function SiteHeader({ active, locale = "es", currentPath }: { active: Pag
   const nav = () => navigation.map(item => <a className={active === item.key ? "active" : ""} aria-current={active === item.key ? "page" : undefined} href={localePath(locale, item.href)} key={item.key}>{choose(locale, ...item.label)}</a>);
   return (
     <>
+      <a className="skip-link" href="#contenido-principal">{text("Ir al contenido principal", "Skip to main content", "Ir ao conteúdo principal")}</a>
       <div className="info-bar">
         <span className="info-location">Sarandí 669 · Pan de Azúcar</span>
         <StoreStatus locale={locale} />
@@ -61,6 +63,7 @@ export function SiteHeader({ active, locale = "es", currentPath }: { active: Pag
           <nav className="language-switch" aria-label={text("Idioma", "Language", "Idioma")}>
             {locales.map(lang => <a key={lang} lang={localeTag(lang)} hrefLang={localeTag(lang)} href={localePath(lang, path)} className={lang === locale ? "active" : ""} aria-current={lang === locale ? "true" : undefined}>{languageName(lang)}</a>)}
           </nav>
+          <ReadingPreference locale={locale} />
         </div>
       </div>
       <header className="topbar">
@@ -87,7 +90,7 @@ export function SiteFooter({ locale = "es" }: { locale?: Locale }) {
     <footer>
       <div className="footer-brand"><img {...photoProps("/logo-don-pedro-display.webp", "160px")} alt="Carnicería Don Pedro" loading="lazy" /><p>{text("Frescura, calidad y atención de confianza.", "Freshness, quality and service you can trust.", "Frescor, qualidade e atendimento de confiança.")}</p></div>
       <div className="footer-links">
-        <div><strong>{text("Contacto", "Contact", "Contato")}</strong><a href="tel:+59899398189">099 398 189</a><a href={localizeWhatsappHref(locale, whatsappUrl)}>WhatsApp</a></div>
+        <div><strong>{text("Contacto", "Contact", "Contato")}</strong><a href="tel:+59899398189">099 398 189</a><a href={localizeWhatsappHref(locale, whatsappUrl)}>WhatsApp</a><a href={localePath(locale, "/contacto#sugerencias")}>{text("Sugerir un producto", "Suggest a product", "Sugerir um produto")}</a></div>
         <div><strong>{text("Seguinos", "Follow us", "Siga-nos")}</strong><a href={facebookUrl} target="_blank" rel="noreferrer">Facebook</a><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a></div>
         <div><strong>{text("Dirección", "Address", "Endereço")}</strong><a href={mapsUrl} target="_blank" rel="noreferrer">Sarandí 669<br />Pan de Azúcar</a></div>
       </div>

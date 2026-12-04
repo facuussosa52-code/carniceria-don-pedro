@@ -3,6 +3,10 @@ import type { Locale } from "./i18n";
 // Keep the Spanish original as the authoritative copy. English and Brazilian
 // Portuguese are written for visitors, not word-for-word machine translations.
 const dictionary: Record<string, readonly [string, string]> = {
+  "Tu opinión cuenta": ["Your opinion matters", "Sua opinião conta"],
+  "¿Qué te gustaría encontrar en Don Pedro?": ["What would you like to see at Don Pedro?", "O que você gostaria de encontrar no Don Pedro?"],
+  "Nos gusta escucharte. Contanos qué producto te gustaría sumar a nuestra selección.": ["We love hearing from you. Tell us which product you'd like us to add to our selection.", "Gostamos de ouvir você. Conte qual produto gostaria de ver em nossa seleção."],
+  "Sugerir un producto": ["Suggest a product", "Sugerir um produto"],
   "Explorar cortes": ["Explore cuts", "Explorar cortes"],
   "Elegir para mi pedido": ["Choose for my order", "Escolher para meu pedido"],
   "Elegí tu elaboración": ["Choose your specialty", "Escolha sua especialidade"],

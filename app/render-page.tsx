@@ -38,6 +38,7 @@ function localizeTree(node: ReactNode, locale: Locale, path: RoutePath): ReactNo
   if (!isValidElement(node)) return node;
   const element = node as ReactElement<Record<string, unknown>>;
   const props: Record<string, unknown> = {};
+  if (element.type === "h1") { props.id = "contenido-principal"; props.tabIndex = -1; }
   if ("children" in element.props) props.children = localizeTree(element.props.children as ReactNode, locale, path);
   for (const name of ["alt", "title", "aria-label"]) {
     if (typeof element.props[name] === "string") props[name] = translatePageText(locale, element.props[name]);

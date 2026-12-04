@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader, facebookUrl, instagramUrl, mapsUrl, whatsappUrl } from "../site-components";
 import { withBasePath } from "../base-path";
 import { displayHours } from "../opening-hours";
+import { ProductSuggestion } from "../contacto/product-suggestion";
 
 export const metadata = {
   title: "Contacto | Carnicería Don Pedro",
@@ -41,6 +42,7 @@ export default function ContactoPage() {
           </a>
         </div>
       </section>
+      <ProductSuggestion />
       <SiteFooter />
     </main>
   );

@@ -149,6 +149,11 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="suggestion-callout" aria-labelledby="suggestion-callout-heading">
+        <div><p className="section-kicker">Tu opinión cuenta</p><h2 id="suggestion-callout-heading">¿Qué te gustaría encontrar en Don Pedro?</h2><p>Nos gusta escucharte. Contanos qué producto te gustaría sumar a nuestra selección.</p></div>
+        <a className="button" href={withBasePath("/contacto/#sugerencias")}>Sugerir un producto</a>
+      </section>
+
       <section className="home-story" id="nosotros">
         <figure className="home-story-photo"><img {...photoProps("/images/trabajo-artesanal-web.webp", "(max-width: 900px) 90vw, 45vw")} alt="Equipo de Carnicería Don Pedro preparando un pedido en el local" loading="lazy" /></figure>
         <div className="home-story-copy">
