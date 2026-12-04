@@ -1,5 +1,5 @@
-import { withBasePath } from "./base-path";
 import { StoreStatus } from "./store-status";
+import { photoProps } from "./photos";
 import { choose, languageName, locales, localePath, localeTag, spanishLanguageNote, type Locale, type RoutePath } from "./i18n";
 
 const whatsappBaseUrl = "https://wa.me/59899398189";
@@ -34,7 +34,7 @@ export function localizeWhatsappHref(locale: Locale, href: string) {
   } catch { return href; }
 }
 
-type PageName = "inicio" | "productos" | "elaboraciones" | "calculadora" | "especiales" | "vegano" | "nosotros" | "contacto";
+type PageName = "inicio" | "productos" | "elaboraciones" | "calculadora" | "especiales" | "vegano" | "nosotros" | "contacto" | "pedido";
 
 const navigation: { key: PageName; label: readonly [string, string, string]; href: RoutePath }[] = [
   { key: "inicio", label: ["Inicio", "Home", "Início"], href: "/" },
@@ -65,13 +65,18 @@ export function SiteHeader({ active, locale = "es", currentPath }: { active: Pag
       </div>
       <header className="topbar">
         <a className="brand" href={localePath(locale, "/")} aria-label={text("Ir al inicio", "Go to home", "Ir ao início")}>
-          <img src={withBasePath("/logo-don-pedro-display.webp")} alt="Carnicería Don Pedro" width="384" height="269" />
+          <img {...photoProps("/logo-don-pedro-display.webp", "54px")} alt="Carnicería Don Pedro" />
           <span>Don Pedro</span>
         </a>
-        <nav aria-label={text("Navegación principal", "Main navigation", "Navegação principal")}>{nav()}</nav>
-        <a className="button button-small" href={localePath(locale, "/pedido")}>{text("Hacer un pedido", "Build an order", "Monte seu pedido")}</a>
+        <nav className="desktop-nav" aria-label={text("Navegación principal", "Main navigation", "Navegação principal")}>{nav()}</nav>
+        <div className="header-actions">
+          <details className="header-menu">
+            <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span>{text("Menú", "Menu", "Menu")}</span></summary>
+            <nav className="header-menu-links" aria-label={text("Navegación móvil", "Mobile navigation", "Navegação móvel")}>{nav()}</nav>
+          </details>
+          <a className="button button-small header-order" href={localePath(locale, "/pedido")} aria-current={active === "pedido" ? "page" : undefined}><span className="order-label-long">{text("Hacer un pedido", "Build an order", "Monte seu pedido")}</span><span className="order-label-short">{text("Pedido", "Order", "Pedido")}</span></a>
+        </div>
       </header>
-      <nav className="mobile-nav" aria-label={text("Navegación móvil", "Mobile navigation", "Navegação móvel")}>{nav()}</nav>
     </>
   );
 }
@@ -80,7 +85,7 @@ export function SiteFooter({ locale = "es" }: { locale?: Locale }) {
   const text = (es: string, en: string, pt: string) => choose(locale, es, en, pt);
   return (
     <footer>
-      <div className="footer-brand"><img src={withBasePath("/logo-don-pedro-display.webp")} alt="Carnicería Don Pedro" width="384" height="269" loading="lazy" /><p>{text("Frescura, calidad y atención de confianza.", "Freshness, quality and service you can trust.", "Frescor, qualidade e atendimento de confiança.")}</p></div>
+      <div className="footer-brand"><img {...photoProps("/logo-don-pedro-display.webp", "160px")} alt="Carnicería Don Pedro" loading="lazy" /><p>{text("Frescura, calidad y atención de confianza.", "Freshness, quality and service you can trust.", "Frescor, qualidade e atendimento de confiança.")}</p></div>
       <div className="footer-links">
         <div><strong>{text("Contacto", "Contact", "Contato")}</strong><a href="tel:+59899398189">099 398 189</a><a href={localizeWhatsappHref(locale, whatsappUrl)}>WhatsApp</a></div>
         <div><strong>{text("Seguinos", "Follow us", "Siga-nos")}</strong><a href={facebookUrl} target="_blank" rel="noreferrer">Facebook</a><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a></div>

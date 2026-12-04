@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function PedidoPage() {
   return <main>
-    <SiteHeader active="productos" />
+    <SiteHeader active="pedido" />
     <section className="order-intro">
       <p className="breadcrumb"><a href={withBasePath("/")}>Inicio</a><span>/</span>Armá tu pedido</p>
       <p className="section-kicker">Elegí a tu medida</p>

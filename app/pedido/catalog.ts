@@ -89,6 +89,7 @@ const names: Record<string, readonly [string, string]> = {
   rinones: ["Kidneys", "Rins"],
   chotos: ["Traditional offal (chotos)", "Miúdos tradicionais (chotos)"],
   morcillas: ["Blood sausage", "Morcela"],
+  medallones: ["Ártico veggie patties", "Medalhões Veggies Ártico"],
 };
 export function itemName(locale: Locale, item: { id: string; name: string }) {
   return locale === "es" ? item.name : names[item.id]?.[locale === "en" ? 0 : 1] ?? item.name;
@@ -115,3 +116,21 @@ const preparationItems: Record<Preparation, readonly string[]> = {
 };
 export const matchesPreparation = (itemId: string, preparation: Preparation | "todos") =>
   preparation === "todos" || preparationItems[preparation].includes(itemId);
+
+const searchAliases: Record<string, string> = {
+  asado: "costillas tiras tira barbecue BBQ ribs",
+  picana: "picanha rump cap tapa cuadril",
+  entrana: "skirt parrilla",
+  vacio: "flank parrilla",
+  milanesas: "empanadas empanado cutlet schnitzel",
+  arrollados: "pollo chicken relleno stuffed",
+  medallones: "vegano vegan veggie hamburguesa patty patties",
+  "beyond-burger": "vegano vegan veggie hamburguesa burger",
+  "beyond-sausage": "vegano vegan veggie salchicha sausage",
+  "beyond-mince": "vegano vegan veggie picada mince ground",
+};
+export function matchesSearch(locale: Locale, item: OrderItem, query: string) {
+  const normalize = (value: string) => value.toLocaleLowerCase("es-UY").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const haystack = normalize([item.name, itemName(locale, item), groupName("es", item.category), groupName(locale, item.category), searchAliases[item.id] || ""].join(" "));
+  return normalize(query).trim().split(/\s+/).every(word => haystack.includes(word));
+}

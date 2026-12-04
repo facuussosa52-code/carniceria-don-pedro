@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { choose, type Locale } from "./i18n";
 
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
 const enabled = /^G-[A-Z0-9]+$/.test(measurementId);
@@ -23,7 +24,8 @@ function cleanUrl(value: string) {
   try { const url = new URL(value); return url.origin + url.pathname; } catch { return ""; }
 }
 
-export function Analytics() {
+export function Analytics({ locale = "es" }: { locale?: Locale }) {
+  const t = (es: string, en: string, pt: string) => choose(locale, es, en, pt);
   const [choice, setChoice] = useState<Choice | null>(null);
   const [show, setShow] = useState(false);
 
@@ -79,13 +81,13 @@ export function Analytics() {
   }
   if (!enabled) return null;
   return <>
-    <button className="privacy-toggle" type="button" onClick={() => setShow(true)}>Preferencias de privacidad</button>
-    {show && <aside className="analytics-consent" aria-label="Preferencias de estadísticas">
-      <strong>¿Nos permitís medir las visitas?</strong>
-      <p>Usamos Google Analytics para entender qué páginas y consultas son más útiles. Es opcional, sin segmentación publicitaria.</p>
+    <button className="privacy-toggle" type="button" onClick={() => setShow(true)}>{t("Preferencias de privacidad", "Privacy preferences", "Preferências de privacidade")}</button>
+    {show && <aside className="analytics-consent" aria-label={t("Preferencias de estadísticas", "Analytics preferences", "Preferências de estatísticas")}>
+      <strong>{t("¿Nos permitís medir las visitas?", "May we measure website visits?", "Podemos medir as visitas?")}</strong>
+      <p>{t("Usamos Google Analytics para entender qué páginas y consultas son más útiles. Es opcional, sin segmentación publicitaria.", "We use Google Analytics to understand which pages and enquiries are most useful. This is optional and does not involve advertising personalisation.", "Usamos o Google Analytics para entender quais páginas são mais úteis. É opcional, sem personalização de anúncios.")}</p>
       <div className="analytics-consent-actions">
-        <button className="button" type="button" onClick={() => save("allow")}>Aceptar estadísticas</button>
-        <button className="decline" type="button" onClick={() => save("deny")}>No, gracias</button>
+        <button className="button" type="button" onClick={() => save("allow")}>{t("Aceptar estadísticas", "Allow analytics", "Aceitar estatísticas")}</button>
+        <button className="decline" type="button" onClick={() => save("deny")}>{t("No, gracias", "No, thank you", "Não, obrigado")}</button>
       </div>
     </aside>}
   </>;

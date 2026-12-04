@@ -14,13 +14,18 @@ export type RoutePath = typeof routePaths[number];
 
 export function localePath(locale: Locale, path: string) {
   const prefix = locale === "es" ? "" : `/${locale}`;
-  return withBasePath(`${prefix}${path.startsWith("/") ? path : "/" + path}`);
+  const raw = path.startsWith("/") ? path : "/" + path;
+  const pathname = raw.split(/[?#]/, 1)[0];
+  const suffix = raw.slice(pathname.length);
+  const clean = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  return withBasePath(`${prefix}${clean}${suffix}`);
 }
 
 export function localizeHref(locale: Locale, href: string) {
-  if (locale === "es" || !href.startsWith("/") || href.startsWith("//")) return href;
+  if (!href.startsWith("/") || href.startsWith("//")) return href;
   const raw = basePath && (href === basePath || href.startsWith(basePath + "/")) ? href.slice(basePath.length) || "/" : href;
-  return localePath(locale, raw);
+  const path = raw.split(/[?#]/, 1)[0].replace(/\/$/, "") || "/";
+  return routePaths.includes(path as RoutePath) ? localePath(locale, raw) : href;
 }
 
 export function spanishLanguageNote(locale: Locale) {

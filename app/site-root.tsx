@@ -70,5 +70,5 @@ export function rootMetadata(locale: Locale): Metadata {
 }
 
 export function SiteRoot({ children, locale }: Readonly<{ children: React.ReactNode; locale: Locale }>) {
-  return <html lang={localeTag(locale)}><body className={geist.variable}>{children}<WhatsappFloat locale={locale} /><Analytics /></body></html>;
+  return <html lang={localeTag(locale)}><body className={geist.variable}>{children}<WhatsappFloat locale={locale} /><Analytics locale={locale} /></body></html>;
 }

@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader, mapsUrl, whatsappUrl } from "../site-components";
 import { withBasePath } from "../base-path";
 import { displayHours } from "../opening-hours";
+import { photoProps } from "../photos";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -74,6 +75,17 @@ const localBusinessJsonLd = {
   ],
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://carniceriadonpedro.com.uy/#website",
+  url: "https://carniceriadonpedro.com.uy/",
+  name: "Carnicería Don Pedro",
+  alternateName: "Don Pedro",
+  inLanguage: ["es-UY", "en"],
+  publisher: { "@id": "https://carniceriadonpedro.com.uy/#negocio" },
+};
+
 const reviews = [
   { text: "Excelente la limpieza y en especial los cortes: todo fresco, impecable y la carne tierna de primera.", detail: "Pandora" },
   { text: "Muy buena atención y excelente calidad en todos los productos.", detail: "belen rodriguez" },
@@ -91,6 +103,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       <main>
       <SiteHeader active="inicio" />
 
@@ -100,18 +113,18 @@ export default function Home() {
           <h1>Calidad que se nota.<br /><em>Sabor que se comparte.</em></h1>
           <p className="hero-copy">Carnes seleccionadas y elaboraciones de la casa, preparadas para vos.</p>
           <div className="hero-actions">
-            <a className="button" href={whatsappUrl}>Pedir por WhatsApp <span aria-hidden="true">→</span></a>
-            <a className="text-link" href={withBasePath("/pedido")}>Armá tu pedido</a>
+            <a className="button" href={withBasePath("/pedido")}>Armá tu pedido</a>
+            <a className="text-link" href={whatsappUrl}>Pedir por WhatsApp</a>
           </div>
         </div>
         <div className="hero-mark">
-          <img className="hero-main-photo" src={withBasePath("/images/local-don-pedro-clean.webp")} alt="Frente de Carnicería Don Pedro en Sarandí 669, Pan de Azúcar" width="768" height="1024" fetchPriority="high" decoding="async" />
+          <img className="hero-main-photo" {...photoProps("/images/local-don-pedro-clean.webp", "(max-width: 900px) 100vw, 44vw")} alt="Frente de Carnicería Don Pedro en Sarandí 669, Pan de Azúcar" fetchPriority="high" />
         </div>
       </section>
 
       <nav className="quick-nav" aria-label="Accesos rápidos">
         <a href={withBasePath("/elaboraciones")}><div><strong>Elaboraciones de la casa</strong><small>Chorizos, milanesas y rellenos</small></div></a>
-        <a href={withBasePath("/productos")}><div><strong>Carnes y cortes</strong><small>Encontrá tu corte ideal</small></div></a>
+        <a href={withBasePath("/productos/#guia-de-cortes")}><div><strong>Carnes y cortes</strong><small>Encontrá tu corte ideal</small></div></a>
         <a href="#opiniones"><div><strong>Opiniones</strong><small>Reseñas de nuestros clientes</small></div></a>
         <a href={withBasePath("/contacto")}><div><strong>Visitanos</strong><small>Dirección y horarios</small></div></a>
       </nav>
@@ -124,18 +137,20 @@ export default function Home() {
           {products.map((product) => (
             <article className="product-card" key={product.title}>
               <a className="featured-product-link" href={withBasePath(product.href)}>
-                <figure className="product-photo"><img src={withBasePath(product.image)} alt={product.alt} loading="lazy" decoding="async" /></figure>
+                <figure className="product-photo"><img {...photoProps(product.image, "(max-width: 900px) 90vw, 40vw")} alt={product.alt} loading="lazy" /></figure>
                 <span className="featured-product-label">{product.label}</span>
                 <h3>{product.title}</h3><strong>{product.items}</strong>
                 <span className="featured-product-action">{product.link}</span>
               </a>
+              {product.href === "/elaboraciones" && <div className="home-specialty-links" aria-label="Elegí tu elaboración"><a href={withBasePath("/pedido?categoria=elaboraciones&buscar=chorizo")}>Chorizos caseros</a><a href={withBasePath("/pedido?producto=milanesas")}>Milanesas artesanales</a><a href={withBasePath("/pedido?producto=arrollados")}>Arrollados de pollo</a></div>}
+              {product.href === "/productos" && <div className="home-specialty-links"><a href={withBasePath("/productos/#guia-de-cortes")}>Guía de cortes</a><a href={withBasePath("/calculadora")}>Calculadora de asado</a></div>}
             </article>
           ))}
         </div>
       </section>
 
       <section className="home-story" id="nosotros">
-        <figure className="home-story-photo"><img src={withBasePath("/images/trabajo-artesanal-web.webp")} alt="Equipo de Carnicería Don Pedro preparando un pedido en el local" loading="lazy" decoding="async" /></figure>
+        <figure className="home-story-photo"><img {...photoProps("/images/trabajo-artesanal-web.webp", "(max-width: 900px) 90vw, 45vw")} alt="Equipo de Carnicería Don Pedro preparando un pedido en el local" loading="lazy" /></figure>
         <div className="home-story-copy">
           <p className="section-kicker">Nuestro trabajo</p>
           <h2>Conocemos el oficio.<br /><em>Cuidamos cada pedido.</em></h2>

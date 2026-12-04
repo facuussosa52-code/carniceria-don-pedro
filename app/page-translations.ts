@@ -3,6 +3,16 @@ import type { Locale } from "./i18n";
 // Keep the Spanish original as the authoritative copy. English and Brazilian
 // Portuguese are written for visitors, not word-for-word machine translations.
 const dictionary: Record<string, readonly [string, string]> = {
+  "Explorar cortes": ["Explore cuts", "Explorar cortes"],
+  "Elegir para mi pedido": ["Choose for my order", "Escolher para meu pedido"],
+  "Elegí tu elaboración": ["Choose your specialty", "Escolha sua especialidade"],
+  "Guía de cortes": ["Cut selector", "Guia de cortes"],
+  "Calculadora de asado": ["Barbecue calculator", "Calculadora de churrasco"],
+  "Elaboramos en nuestro local, con el cuidado y la dedicación que nos identifican. Elegí lo que más te guste y coordinamos tu pedido.": ["We prepare our specialties in our shop with the care and dedication that define us. Choose your favourites and we'll arrange your order.", "Produzimos em nossa loja com cuidado e dedicação. Escolha seus favoritos e combine seu pedido."],
+  "Por tipo de producto": ["Browse by product type", "Por tipo de produto"],
+  "Vacuno": ["Beef", "Bovino"],
+  "Cerdo": ["Pork", "Suíno"],
+  "Achuras": ["Offal", "Miúdos"],
   "Carnicería en Pan de Azúcar con cortes frescos, elaboraciones propias, opciones especiales y atención personalizada.": ["Local butcher shop in Pan de Azúcar with fresh cuts, house-made specialties and personal service.", "Açougue em Pan de Azúcar com cortes frescos, produtos artesanais e atendimento personalizado."],
   "Excelente la limpieza y en especial los cortes: todo fresco, impecable y la carne tierna de primera.": ["Excellent cleanliness, especially the cuts: everything is fresh, spotless, and the meat is superbly tender.", "Excelente limpeza, especialmente os cortes: tudo fresco, impecável e a carne macia de primeira."],
   "Muy buena atención y excelente calidad en todos los productos.": ["Very good service and excellent quality across all products.", "Ótimo atendimento e excelente qualidade em todos os produtos."],

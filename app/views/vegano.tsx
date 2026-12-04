@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader, veganOptionsUrl } from "../site-components";
 import { withBasePath } from "../base-path";
+import { photoProps } from "../photos";
 
 export const metadata = {
   title: "Línea veggie | Carnicería Don Pedro",
@@ -33,19 +34,19 @@ export default function VeganoPage() {
             </div>
             <div className="vegan-products" aria-label="Productos veganos disponibles">
               <figure className="vegan-product">
-                <div className="vegan-product-image"><img src={withBasePath("/images/beyond-burger.webp")} alt="Paquete de hamburguesa vegetal Beyond Burger Original" /></div>
+                <div className="vegan-product-image"><img {...photoProps("/images/beyond-burger.webp", "(max-width: 600px) 80vw, 250px")} alt="Paquete de hamburguesa vegetal Beyond Burger Original" loading="lazy" /></div>
                 <figcaption><strong>Beyond Burger Original</strong><span>Hamburguesa vegetal</span></figcaption>
               </figure>
               <figure className="vegan-product">
-                <div className="vegan-product-image"><img src={withBasePath("/images/medallones-veggies-artico.webp")} alt="Paquete de Medallones Veggies Ártico de morrón, zanahoria y cebolla" /></div>
+                <div className="vegan-product-image"><img {...photoProps("/images/medallones-veggies-artico.webp", "(max-width: 600px) 80vw, 250px")} alt="Paquete de Medallones Veggies Ártico de morrón, zanahoria y cebolla" loading="lazy" /></div>
                 <figcaption><strong>Medallones Veggies Ártico</strong><span>Morrón, zanahoria y cebolla</span></figcaption>
               </figure>
               <figure className="vegan-product">
-                <div className="vegan-product-image"><img src={withBasePath("/images/beyond-sausage.webp")} alt="Paquete de salchichas veganas Beyond Sausage Original Brat" loading="lazy" /></div>
+                <div className="vegan-product-image"><img {...photoProps("/images/beyond-sausage.webp", "(max-width: 600px) 80vw, 250px")} alt="Paquete de salchichas veganas Beyond Sausage Original Brat" loading="lazy" /></div>
                 <figcaption><strong>Beyond Sausage Original</strong><span>Salchichas vegetales</span></figcaption>
               </figure>
               <figure className="vegan-product">
-                <div className="vegan-product-image"><img src={withBasePath("/images/beyond-mince.webp")} alt="Paquete de carne picada vegetal Beyond Mince Original" loading="lazy" /></div>
+                <div className="vegan-product-image"><img {...photoProps("/images/beyond-mince.webp", "(max-width: 600px) 80vw, 250px")} alt="Paquete de carne picada vegetal Beyond Mince Original" loading="lazy" /></div>
                 <figcaption><strong>Beyond Mince Original</strong><span>Carne picada vegetal</span></figcaption>
               </figure>
             </div>

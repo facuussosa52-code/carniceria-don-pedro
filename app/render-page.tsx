@@ -1,6 +1,6 @@
 import { cloneElement, isValidElement, Fragment, type ReactElement, type ReactNode } from "react";
 import type { Metadata } from "next";
-import { type Locale, type RoutePath, localePath, localizeHref, choose } from "./i18n";
+import { type Locale, type RoutePath, localePath, localizeHref, choose, localeTag } from "./i18n";
 import { translatePageText } from "./page-translations";
 import { localizeWhatsappHref } from "./site-components";
 import Home, { metadata as homeMeta } from "./views/home";
@@ -14,6 +14,9 @@ import Contact, { metadata as contactMeta } from "./views/contacto";
 import Order, { metadata as orderMeta } from "./views/pedido";
 
 type ViewMetadata = { title?: string; description?: string };
+const siteUrl = "https://carniceriadonpedro.com.uy";
+const breadcrumbNames: Record<RoutePath, string> = { "/": "Inicio", "/productos": "Productos", "/elaboraciones": "Elaboraciones", "/especiales": "Opciones", "/vegano": "Línea veggie", "/calculadora": "Calculadora", "/nosotros": "Nosotros", "/contacto": "Contacto", "/pedido": "Armá tu pedido" };
+const absolutePageUrl = (locale: Locale, path: RoutePath) => `${siteUrl}${locale === "es" ? "" : `/${locale}`}${path === "/" ? "/" : `${path}/`}`;
 const views: Record<RoutePath, { view: () => ReactNode; metadata: ViewMetadata }> = {
   "/": { view: Home, metadata: { ...homeMeta, title: "Carnicería Don Pedro | Pan de Azúcar", description: "Carnicería Don Pedro en Pan de Azúcar, Maldonado: cortes frescos, elaboraciones propias, opciones especiales y pedidos por WhatsApp." } },
   "/productos": { view: Products, metadata: productsMeta },
@@ -50,18 +53,24 @@ function localizeTree(node: ReactNode, locale: Locale, path: RoutePath): ReactNo
 }
 
 export function renderPage(locale: Locale, path: RoutePath) {
-  return localizeTree(views[path].view(), locale, path);
+  const page = localizeTree(views[path].view(), locale, path);
+  if (path === "/") return page;
+  const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: ["/", path].map((route, index) => ({ "@type": "ListItem", position: index + 1, name: translatePageText(locale, breadcrumbNames[route as RoutePath]), item: absolutePageUrl(locale, route as RoutePath) })) };
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />{page}</>;
 }
 
 export function pageMetadata(locale: Locale, path: RoutePath): Metadata {
   const source = views[path].metadata;
-  const title = path === "/" ? choose(locale, "Carnicería Don Pedro | Pan de Azúcar", "Don Pedro Butcher Shop | Pan de Azúcar", "Açougue Don Pedro | Pan de Azúcar") : translatePageText(locale, source.title ?? "");
-  const description = path === "/" ? choose(locale, source.description ?? "", "Don Pedro Butcher Shop in Pan de Azúcar, Maldonado: fresh cuts, house-made specialties and orders via WhatsApp.", "Açougue Don Pedro em Pan de Azúcar, Maldonado: cortes frescos, especialidades da casa e pedidos pelo WhatsApp.") : translatePageText(locale, source.description ?? "");
+  const title = path === "/" ? choose(locale, "Carnicería Don Pedro | Pan de Azúcar", "Don Pedro Butcher Shop | Pan de Azúcar", "Açougue Don Pedro | Pan de Azúcar") : `${translatePageText(locale, source.title ?? "")} · Pan de Azúcar`;
+  const originalDescription = path === "/" ? choose(locale, source.description ?? "", "Don Pedro Butcher Shop in Pan de Azúcar, Maldonado: fresh cuts, house-made specialties and orders via WhatsApp.", "Açougue Don Pedro em Pan de Azúcar, Maldonado: cortes frescos, especialidades da casa e pedidos pelo WhatsApp.") : translatePageText(locale, source.description ?? "");
+  const description = originalDescription.includes("Pan de Azúcar") ? originalDescription : `${originalDescription} Pan de Azúcar, Maldonado.`;
   const canonicalPath = (lang: Locale) => localePath(lang, path.endsWith("/") ? path : path + "/");
   const canonical = canonicalPath(locale);
   return {
     title, description,
     alternates: { canonical, languages: { "es-UY": canonicalPath("es"), en: canonicalPath("en"), "x-default": canonicalPath("es") } },
-    openGraph: { title, description, url: canonical, siteName: "Carnicería Don Pedro", locale: choose(locale, "es_UY", "en_US", "pt_BR"), type: "website", images: ["/images/local-don-pedro-clean.webp"] },
+    openGraph: { title, description, url: canonical, siteName: "Carnicería Don Pedro", locale: choose(locale, "es_UY", "en_US", "pt_BR"), alternateLocale: locale === "es" ? "en_US" : "es_UY", type: "website", images: [{ url: "/images/local-don-pedro-clean.webp", width: 768, height: 1024, alt: choose(locale, "Frente de Carnicería Don Pedro", "Don Pedro Butcher Shop entrance", "Fachada do Don Pedro") }] },
+    twitter: { card: "summary_large_image", title, description, images: ["/images/local-don-pedro-clean.webp"] },
+    other: { "content-language": localeTag(locale) },
   };
 }
